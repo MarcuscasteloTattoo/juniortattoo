@@ -127,7 +127,7 @@ img { max-width: 100%; display: block; }
 #portfolio { padding-top: 2.8rem; }
 @media (min-width: 768px) { #portfolio { padding-top: 4.2rem; } }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-@media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .grid .pf:last-child:nth-child(3n + 1) { grid-column: 2; } }
 .pf { display: block; padding: 0; border: 0; background: none; border-radius: .75rem; overflow: hidden; cursor: zoom-in; }
 .pf .ph { border-radius: .75rem; transition: transform .3s ease; }
 .pf:hover .ph { transform: scale(1.04); }
@@ -528,7 +528,7 @@ const site = {
     { exemplo: true }, { exemplo: true, foto: true }, { exemplo: true }, { exemplo: true },
   ],
   /* portfólio — descrições em TXT.*.portfolio, na mesma ordem (cada foto tem uma versão "-480" para celular) */
-  portfolio: ["13", "18c", "24c", "16", "17", "20", "21c", "22c", "23c", "26", "14"].map((n) => `assets/leo-${n}.webp`),
+  portfolio: ["13", "18c", "24c", "16", "17", "20", "21c", "22c", "23c", "26"].map((n) => `assets/leo-${n}.webp`),
 };
 
 /* ============ TEXTOS (PT / EN / ES) ============
@@ -559,7 +559,6 @@ const TXT = {
       "Lettering caligráfico com sombreado na perna",
       "Hórus egípcio com ankh e hieróglifos, em realismo preto e cinza",
       "Coringa segurando um boneco do Batman, em realismo preto e cinza",
-      "Nossa Senhora Aparecida com a Basílica de Aparecida e um ciclista, na panturrilha",
     ],
     t: {}, a: {}, /* lidos da própria página */
   },
@@ -588,7 +587,6 @@ const TXT = {
       "Calligraphic lettering with shading on the leg",
       "Egyptian Horus with an ankh and hieroglyphs, black and grey realism",
       "Joker holding a Batman doll, black and grey realism",
-      "Our Lady of Aparecida with the Aparecida Basilica and a cyclist, on the calf",
     ],
     t: {
       h1: 'Black <span class="nw">&amp; grey</span> realism',
@@ -635,7 +633,6 @@ const TXT = {
       "Lettering caligráfico con sombreado en la pierna",
       "Horus egipcio con anj y jeroglíficos, en realismo negro y gris",
       "Joker sosteniendo un muñeco de Batman, en realismo negro y gris",
-      "Nuestra Señora Aparecida con la Basílica de Aparecida y un ciclista, en la pantorrilla",
     ],
     t: {
       h1: 'Realismo en negro <span class="nw">y gris</span>',
