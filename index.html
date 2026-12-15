@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Junior Tattoo | Realismo Preto &amp; Cinza</title>
-<meta name="claude:search" content="Landing page escura, em azul quase preto, de um tatuador de realismo preto e cinza, pensada primeiro para o celular. Tem foto do artista no topo com botão de orçamento, carrossel de projetos, portfólio em mosaico com foto ampliada, seção sobre o artista e formulário de orçamento que abre o WhatsApp. Site de estúdio de tatuagem em estilo galeria editorial, em português, inglês e espanhol.">
+<meta name="claude:search" content="Site de uma página de um tatuador de realismo preto e cinza, em branco e azul-marinho. Mostra banner com foto do artista, carrossel de projetos, portfólio em grade com foto ampliada, seção sobre, avaliações e formulário de orçamento que abre o WhatsApp. Landing page de estúdio de tatuagem em português, inglês e espanhol.">
 <meta name="description" content="Realismo preto e cinza: tatuagens realistas com riqueza de detalhes e projetos personalizados. Conheça o trabalho do tatuador Junior Tattoo e solicite seu orçamento pelo WhatsApp.">
 <meta property="og:title" content="Junior Tattoo | Realismo Preto &amp; Cinza">
 <meta property="og:description" content="Realismo preto e cinza com Junior Tattoo. Orçamento pelo WhatsApp.">
@@ -19,58 +19,355 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fontes carregadas sem bloquear a primeira pintura da página -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500;600&family=Manrope:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500;600&family=Manrope:wght@700;800&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap"></noscript>
 <style>
-/* ===== GALERIA NOTURNA — paleta da nova identidade do @juniortattuu ===== */
 :root {
-  color-scheme: dark;
-  --bg: #050B16;        /* azul quase preto */
-  --bg2: #081426;       /* faixa alternada */
-  --card: #0B1B31;      /* cartões */
-  --line: rgb(96 165 250 / .22);
-  --blue: #2F80ED;
-  --blue2: #3B9BFF;
-  --btn: #1F6FDB;       /* azul vivo com contraste 4,8:1 para texto branco */
-  --sky: #9CCBFF;
-  --fg: #F5F8FF;
-  --muted: #A9B8CC;
-  --title: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #0B1B31;      /* texto azul-marinho */
+  --ink: #050B16;     /* azul quase preto (topo, orçamento, rodapé) */
+  --soft: #F4F8FE;    /* azul bem claro */
+  --tint: #E8F0FC;
+  --muted: #4A5A70;
+  --accent: #1F6FDB;  /* azul de destaque sobre fundo branco */
+  --gold: #3B9BFF;    /* azul vivo sobre fundo escuro */
+  --line: #D6E4F5;
+  --hero-fg: #F5F8FF;
+  --hero-muted: #A9B8CC;
+  --wa: #1F6FDB; /* azul com contraste 4,8:1 para o texto branco */
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --r: .75rem;
-  --gut: max(20px, env(safe-area-inset-left, 0px));
+  --r: .375rem;
 }
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-h1, h2, h3 { font-family: var(--title); font-weight: 800; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
 button { font: inherit; }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--blue2); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nw { white-space: nowrap; }
-.ac { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--blue2); }
-.wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--gut) max(20px, env(safe-area-inset-right, 0px)); }
-.sec { padding-block: 3rem; }
-@media (min-width: 768px) { .sec { padding-block: 5.5rem; } }
-.band { background: var(--bg2); }
-/* textura: pontilhado azul bem leve, como o fundo texturizado do Instagram */
-.tex { position: relative; }
-.tex::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(rgb(59 155 255 / .12) 1px, transparent 1.5px) 0 0 / 22px 22px;
-  -webkit-mask: radial-gradient(70% 55% at 100% 0%, #000, transparent 72%); mask: radial-gradient(70% 55% at 100% 0%, #000, transparent 72%); }
-.tex > * { position: relative; }
-/* sistema editorial: eyebrow numerado + título grande à esquerda */
-.eyebrow { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--sky); }
-.num { font-family: var(--title); font-weight: 800; letter-spacing: .05em; color: var(--blue2); }
-.sec-t { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); line-height: 1.05; }
-.sec-t .num { display: block; margin-bottom: .6rem; font-size: .75rem; letter-spacing: .2em; }
-.head { margin-bottom: 1.75rem; }
-@media (min-width: 768px) { .head { margin-bottom: 2.5rem; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
+.section { padding-block: 4rem; }
+@media (min-width: 768px) { .section { padding-block: 6rem; } }
+.h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.25rem); line-height: 1.15; text-align: center; }
+.lead { font-size: .875rem; color: var(--muted); text-align: center; margin: 1rem auto 0; max-width: 30rem; line-height: 1.6; }
+.eyebrow { font-family: var(--body); font-size: .75rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
+.icon { width: 1rem; height: 1rem; flex: none; }
+
+/* ---------- HERO ---------- */
+.hero { position: relative; overflow: hidden; background: var(--ink); color: var(--hero-fg); }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgb(5 11 22 / .6); pointer-events: none; }
+.hero-inner { position: relative; z-index: 1; min-height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 3.5rem; }
+.hero-copy { max-width: 36rem; text-align: center; }
+.brand { margin-bottom: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { font-size: clamp(3rem, 1.6rem + 4.4vw, 5.25rem); line-height: 1.05; }
+.hero-sub { margin: 1.5rem auto 0; max-width: 28rem; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); line-height: 1.65; color: var(--hero-muted); }
+@media (min-width: 768px) { .hero-inner { min-height: 84svh; align-items: center; padding-block: 6rem; } }
+/* tablet e PC: foto do lado esquerdo, texto do lado direito */
+@media (min-width: 768px) {
+  .hero-img { right: auto; width: 56%; object-position: 50% 40%; }
+  .hero::after { background: linear-gradient(270deg, var(--ink) 0 44%, rgb(5 11 22 / .55) 58%, rgb(5 11 22 / .12) 100%); }
+  .hero-inner { justify-content: flex-end; }
+  .hero-copy { text-align: left; width: 44%; max-width: 31rem; }
+  .hero-sub { margin-left: 0; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .hero h1 { font-size: 3.25rem; } .lang { top: 1rem; } }
+
+/* idiomas */
+.lang { position: absolute; z-index: 3; display: flex; gap: .35rem; top: calc(.85rem + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 768px) { .lang { top: 1.25rem; right: 1.5rem; } }
+.lang button {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .6rem .35rem .45rem; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; background: rgb(5 11 22 / .55); color: var(--hero-fg);
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: border-color .2s, color .2s;
+}
+.lang button:hover { border-color: rgb(59 155 255 / .7); }
+.lang button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.lang svg { width: 1.3rem; height: .875rem; border-radius: 2px; box-shadow: 0 0 0 1px rgb(255 255 255 / .25); }
+
+/* letreiro */
+.marquee { position: relative; z-index: 1; display: flex; overflow: hidden; padding-block: .75rem; background: var(--ink); border-block: 1px solid rgb(59 155 255 / .35); }
+.marquee-track { display: flex; flex: none; gap: 2rem; padding-right: 2rem; white-space: nowrap; animation: marquee 75s linear infinite; }
+.marquee span { display: inline-flex; gap: 2rem; font-size: .75rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--hero-muted); }
+.marquee b { color: var(--gold); font-weight: 400; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- FOTOS ---------- */
+.ph { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--soft); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- PROJETOS (carrossel contínuo) ---------- */
+.projects { border-top: 1px solid var(--line); }
+.projects > .section { padding-block: 2.8rem; }
+@media (min-width: 768px) { .projects > .section { padding-block: 4.2rem; } }
+.car-view { overflow: hidden; padding-bottom: .5rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.car-view.dragging { cursor: grabbing; }
+.car-track { display: flex; width: max-content; will-change: transform; }
+.car-copy { display: flex; }
+.style-card { flex: none; width: 15rem; padding-right: 1.5rem; }
+.style-card .ph { cursor: zoom-in; transition: transform .3s ease; }
+.style-card .ph:hover { transform: scale(1.03); }
+@media (min-width: 640px) { .style-card { width: 19rem; } }
+.style-card h3 { margin-top: 1.25rem; font-size: 1.25rem; }
+.style-card p { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.ctrls { margin-top: 1.25rem; display: flex; justify-content: center; gap: .75rem; }
+.ctrl { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; transition: background .2s; }
+.ctrl:hover { background: var(--tint); }
+.ctrl svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- PORTFÓLIO ---------- */
+#portfolio { padding-top: 2.8rem; }
+@media (min-width: 768px) { #portfolio { padding-top: 4.2rem; } }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
+.pf { display: block; padding: 0; border: 0; background: none; border-radius: .75rem; overflow: hidden; cursor: zoom-in; }
+.pf .ph { border-radius: .75rem; transition: transform .3s ease; }
+.pf:hover .ph { transform: scale(1.04); }
+
+/* ---------- SOBRE ---------- */
+.about { display: grid; align-items: center; gap: 2.5rem; }
+@media (min-width: 768px) { .about { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 3rem; } }
+@media (min-width: 1024px) { .about { gap: 4rem; } }
+.about-img { width: 100%; max-width: 22rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); justify-self: center; }
+@media (min-width: 768px) { .about-img { max-width: 24rem; justify-self: end; } }
+.about h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.25rem); line-height: 1.15; }
+.about p { margin-top: 1.25rem; line-height: 1.7; color: var(--muted); max-width: 38rem; }
+.link { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 500; color: var(--accent); text-decoration: none; text-underline-offset: 4px; }
+.link:hover { text-decoration: underline; }
+.about .link { margin-top: 1.75rem; letter-spacing: .04em; text-transform: uppercase; }
+
+
+/* ---------- AVALIAÇÕES ---------- */
+.reviews-band { background: var(--soft); border-block: 1px solid var(--line); }
+.rev-badge { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); text-decoration: none; }
+.rev-badge:hover { border-color: var(--accent); }
+.rev-badge .gl { width: 1.35rem; height: 1.35rem; }
+.rev-badge .stars { margin: 0; color: var(--gold); }
+.rev-badge .stars svg { width: 1.05rem; height: 1.05rem; }
+.rev-num { font-size: 1.5rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg); }
+.rev-badge span { font-size: .8rem; font-weight: 500; color: var(--muted); }
+.reviews { margin-top: 2.5rem; display: flex; align-items: stretch; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; }
+.reviews::-webkit-scrollbar { display: none; }
+/* todos os cartões com a mesma altura (a do cartão do Elvis/Leandro Cezar) */
+.review { flex: none; width: 86%; height: 31rem; scroll-snap-align: start; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); }
+@media (min-width: 640px) { .review { width: calc(50% - .5rem); } }
+@media (min-width: 1024px) { .review { width: calc(33.333% - .667rem); } }
+.review-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
+.avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--ink); color: #9CCBFF; font-size: .875rem; font-weight: 600; text-transform: uppercase; }
+.review h3 { font: 500 1rem/1.3 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.review time { display: block; margin-top: .2rem; font-size: .75rem; color: var(--muted); }
+.g-badge { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.g-badge svg { width: 1rem; height: 1rem; }
+.stars { display: flex; gap: .1rem; margin-top: 1.25rem; color: var(--gold); }
+.stars svg { width: 1rem; height: 1rem; }
+.review-text { margin-top: 1rem; font-size: .875rem; line-height: 1.65; min-height: 0; flex: 0 1 auto; overflow-y: auto; scrollbar-width: thin; }
+.review-text.clamp { display: -webkit-box; -webkit-line-clamp: 13; -webkit-box-orient: vertical; overflow: hidden; }
+.review.has-photos .review-text.clamp { -webkit-line-clamp: 4; }
+.more { align-self: flex-start; margin-top: .5rem; padding: 0; border: 0; background: none; color: var(--accent); font-size: .8rem; font-weight: 500; cursor: pointer; text-underline-offset: 3px; }
+.more:hover { text-decoration: underline; }
+.review-photos { margin-top: auto; padding-top: 1rem; flex: none; height: 14rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .4rem; }
+.review-photo { display: block; height: 100%; min-height: 0; padding: 0; border: 0; background: none; border-radius: .375rem; overflow: hidden; cursor: zoom-in; }
+.review-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.review-photo:hover img { transform: scale(1.04); }
+
+/* espaços reservados de avaliação */
+.review.placeholder { border-style: dashed; background: transparent; }
+.review.placeholder .stars, .review.placeholder .g-badge { opacity: .35; filter: grayscale(1); }
+.review.placeholder .review-text { color: var(--muted); font-style: italic; }
+.review.placeholder .avatar { background: var(--tint); color: var(--muted); }
+.ph-slot { display: grid; place-items: center; height: 100%; border: 1px dashed var(--line); border-radius: .375rem; color: var(--muted); font-size: .8rem; }
+
+/* ---------- ORÇAMENTO ---------- */
+.quote { background: var(--ink); color: var(--hero-fg); }
+.quote .lead { color: var(--hero-muted); }
+.quote strong { color: #9CCBFF; font-weight: 600; }
+.quote-box { max-width: 36rem; margin: 0 auto; }
+.lead-form { margin-top: 2rem; display: grid; gap: 1rem; }
+.field label { display: block; margin-bottom: .4rem; font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--hero-muted); }
+.field input {
+  width: 100%; padding: .9rem 1.1rem; border: 1px solid rgb(255 255 255 / .2); border-radius: .6rem;
+  background: rgb(255 255 255 / .06); color: #fff; font: inherit; font-size: 1rem; transition: border-color .2s, background .2s;
+}
+.field input::placeholder { color: rgb(255 255 255 / .4); }
+.field input:focus { outline: none; border-color: var(--gold); background: rgb(255 255 255 / .09); }
+.field input[aria-invalid="true"] { border-color: #ef6b6b; }
+.field-err { margin-top: .35rem; font-size: .8rem; color: #ef9a9a; }
+.field-err:empty { display: none; }
+.arrow-down { display: inline-block; width: 1rem; height: 1rem; margin-left: .2rem; vertical-align: -.2em; color: var(--gold); animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .arrow-down { animation: none; } }
+.form-ok { margin: 0; padding: .85rem 1rem; border: 1px solid rgb(59 155 255 / .45); border-radius: .6rem; color: #9CCBFF; font-size: .875rem; text-align: center; }
+.lead-form .btn-wa { margin-top: .5rem; border: 0; cursor: pointer; font-family: inherit; }
+.btn-wa {
+  display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; margin-top: 2rem; padding: 1.1rem 1.5rem;
+  border-radius: 999px; background: var(--wa); color: #fff; text-decoration: none; text-align: center;
+  font-size: 1rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; transition: transform .2s ease, filter .2s;
+}
+.btn-wa:hover { transform: scale(1.02); filter: brightness(1.1); }
+.btn-wa svg { width: 1.4rem; height: 1.4rem; flex: none; }
+@media (max-width: 440px) { .btn-wa { font-size: .85rem; letter-spacing: .03em; padding-inline: 1rem; } }
+
+/* ---------- RODAPÉ ---------- */
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.25rem; font-size: .8rem; }
+.foot-links a { display: inline-flex; align-items: center; gap: .4rem; color: var(--hero-muted); text-decoration: none; transition: color .2s; }
+.foot-links a:hover { color: var(--gold); }
+.foot-links svg { width: 1rem; height: 1rem; }
+footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rgb(59 155 255 / .3); }
+.foot { padding-block: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.foot-row { display: flex; align-items: center; gap: .75rem; }
+.foot > * + * { margin-top: .35rem; }
+.foot-brand { font-family: var(--display); font-size: 1.15rem; }
+.foot-ig { display: inline-grid; color: var(--hero-muted); transition: color .2s; }
+.foot-ig:hover { color: var(--gold); }
+.foot-ig svg { width: 1.1rem; height: 1.1rem; }
+.copy { font-size: .7rem; color: #8FA3BC; }
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(3 7 18 / .95); }
+.lb-media img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; border-radius: .5rem; }
+.lb-btn { position: absolute; display: grid; place-items: center; padding: .5rem; border: 0; border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; cursor: pointer; }
+.lb-btn:hover { background: rgb(255 255 255 / .22); }
+.lb-btn svg { width: 1.5rem; height: 1.5rem; }
+.lb-close { top: calc(1rem + env(safe-area-inset-top, 0px)); right: calc(1rem + env(safe-area-inset-right, 0px)); }
+.lb-prev { left: calc(.75rem + env(safe-area-inset-left, 0px)); }
+.lb-next { right: calc(.75rem + env(safe-area-inset-right, 0px)); }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+.lb-caption { position: absolute; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e5e5e5; font-size: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .btn-wa, .pf .ph, .review-photo img { transition: none; }
+}
+
+/* ================= ANIMAÇÕES E EFEITOS (sem mudar textos nem estrutura) ================= */
+/* entrada do topo */
+@keyframes sobe { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes zoomEntrada { from { transform: scale(1.08); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+.hero-img { animation: zoomEntrada 1.8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero .hero-sub, .lang { animation: sobe 1s cubic-bezier(.2, .7, .2, 1) both; }
+.hero .hero-sub { animation-delay: 1.35s; }
+.lang { animation-delay: 1.6s; }
+@keyframes cai { 0% { opacity: 0; transform: translateY(-70px); } 70% { opacity: 1; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+.hero .brand { animation: cai 1s cubic-bezier(.25, .8, .3, 1) .2s both; }
+.hero h1 .w { display: inline-block; animation: cai 1s cubic-bezier(.25, .8, .3, 1) both; animation-delay: calc(.45s + var(--i) * .16s); }
+/* brilho azul que "respira" atrás do texto do topo */
+.hero-copy { position: relative; }
+.hero-copy::before { content: ""; position: absolute; z-index: -1; inset: -30% -25%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(47 128 237 / .22), transparent 70%); animation: respira 6s ease-in-out infinite; }
+@keyframes respira { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+
+/* aparições ao rolar (só com JavaScript ligado; sem ele tudo aparece normalmente) */
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .rv-zoom { opacity: 0; transform: scale(.96); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.js .rv-zoom.in { opacity: 1; transform: none; }
+
+/* ornamento azul acima dos títulos (linha + losango + linha), aparece ao rolar */
+.h2::before, .about h2::before { content: ""; display: block; width: 6.5rem; height: 12px; margin: 0 auto .9rem; transform: scaleX(0); transition: transform 1s cubic-bezier(.2, .7, .2, 1) .15s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 12'%3E%3Cpath d='M0 6h40M64 6h40' stroke='%232F80ED' stroke-width='1.2'/%3E%3Cpath d='M52 1l5 5-5 5-5-5z' fill='%233B9BFF'/%3E%3Ccircle cx='42' cy='6' r='1.4' fill='%232F80ED'/%3E%3Ccircle cx='62' cy='6' r='1.4' fill='%232F80ED'/%3E%3C/svg%3E") center / contain no-repeat; }
+.about h2::before { margin-left: 0; transform-origin: left; }
+.h2.in::before, .about h2.in::before, html:not(.js) .h2::before, html:not(.js) .about h2::before { transform: scaleX(1); }
+
+/* fundo das seções claras: pontilhado azul bem leve nos cantos */
+.projects, #portfolio, #sobre { position: relative; }
+.projects::before, #portfolio::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(rgb(31 111 219 / .16) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  -webkit-mask: radial-gradient(60% 45% at 100% 0%, #000, transparent 70%); mask: radial-gradient(60% 45% at 100% 0%, #000, transparent 70%); }
+#portfolio::before { -webkit-mask: radial-gradient(55% 40% at 0% 0%, #000, transparent 70%); mask: radial-gradient(55% 40% at 0% 0%, #000, transparent 70%); }
+.projects > .section, #portfolio > * { position: relative; z-index: 1; }
+
+/* letreiro em faixa azul, como as capas dos destaques do Instagram */
+.marquee { background: linear-gradient(90deg, var(--ink), #0B2A55 30%, #0F3A78 50%, #0B2A55 70%, var(--ink)); border-block-color: rgb(59 155 255 / .45); }
+.marquee span { color: #DCE8FA; }
+
+/* foto do "sobre": moldura azul deslocada atrás */
+.about-img { box-shadow: 16px 16px 0 -1px var(--bg), 16px 16px 0 0 var(--accent), 0 30px 60px -30px rgb(31 111 219 / .6); }
+
+/* portfólio: véu azul subindo no hover */
+.pf .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(5 11 22 / .7), rgb(31 111 219 / .18) 45%, transparent 70%); opacity: 0; transition: opacity .35s ease; }
+.pf:hover .ph::after { opacity: 1; }
+
+/* topo: indicador de rolagem pulsando (só PC) */
+@media (min-width: 768px) {
+  .hero-inner::after { content: ""; position: absolute; left: 50%; bottom: 1.6rem; width: 22px; height: 36px; margin-left: -11px; border: 1.5px solid rgb(156 203 255 / .6); border-radius: 12px;
+    background: radial-gradient(circle, var(--gold) 2.5px, transparent 3px) 50% 8px / 6px 6px no-repeat; animation: rolar 2.2s ease-in-out infinite; }
+  @keyframes rolar { 0% { background-position: 50% 7px; opacity: .5; } 50% { background-position: 50% 18px; opacity: 1; } 100% { background-position: 50% 7px; opacity: .5; } }
+}
+
+/* orçamento: pontilhado azul e cartão do formulário com brilho azul respirando */
+.quote { position: relative; overflow: hidden; }
+.quote::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(rgb(59 155 255 / .14) 1px, transparent 1.4px) 0 0 / 24px 24px;
+  -webkit-mask: radial-gradient(70% 60% at 50% 0%, #000, transparent 75%); mask: radial-gradient(70% 60% at 50% 0%, #000, transparent 75%); }
+.quote > .wrap { position: relative; }
+.lead-form { padding: 1.5rem; border: 1px solid rgb(59 155 255 / .28); border-radius: 1rem; background: rgb(11 27 49 / .55); animation: brilhoCaixa 5s ease-in-out infinite; }
+@keyframes brilhoCaixa { 0%, 100% { box-shadow: 0 0 0 0 rgb(59 155 255 / 0), 0 20px 50px -30px rgb(31 111 219 / .5); } 50% { box-shadow: 0 0 34px -6px rgb(59 155 255 / .35), 0 20px 50px -30px rgb(31 111 219 / .7); } }
+
+/* rodapé: linha azul em degradê no topo */
+footer { border-top: 0; background: linear-gradient(90deg, transparent, var(--gold), transparent) top / 100% 1px no-repeat, var(--ink); }
+
+/* celular e telas estreitas: foto em cima, texto embaixo (não fica sobre o rosto) */
+@media (max-width: 767px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero-img { position: relative; inset: auto; height: 64svh; min-height: 22rem; object-position: 50% 28%; }
+  .hero::after { inset: 0 0 auto; height: 64svh; min-height: 22rem; background: linear-gradient(180deg, rgb(5 11 22 / .35) 0%, transparent 25%, transparent 60%, var(--ink) 100%); }
+  .hero-inner { min-height: 0; margin-top: -3.5rem; padding-block: 0 2.75rem; }
+  .hero-copy::before { inset: -40% -10%; }
+  .hero-img { animation-name: aparece; }
+}
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* letreiro: pontos azuis pulsando */
+.marquee b { display: inline-block; animation: ponto 2.4s ease-in-out infinite; }
+@keyframes ponto { 0%, 100% { opacity: .45; text-shadow: none; } 50% { opacity: 1; text-shadow: 0 0 10px rgb(59 155 255 / .9); } }
+
+/* idioma ativo com brilho azul */
+.lang button[aria-pressed="true"] { box-shadow: 0 0 0 0 rgb(59 155 255 / .55); animation: pulsoAnel 2.8s ease-out infinite; }
+
+/* botão de orçamento: anel azul pulsando */
+.btn-wa { position: relative; animation: pulsoAnel 2.4s ease-out infinite; }
+@keyframes pulsoAnel { 0% { box-shadow: 0 0 0 0 rgb(59 155 255 / .55); } 70% { box-shadow: 0 0 0 14px rgb(59 155 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(59 155 255 / 0); } }
+.btn-wa:hover { animation-play-state: paused; box-shadow: 0 10px 34px -8px rgb(59 155 255 / .7); }
+
+/* fotos: brilho azul e leve elevação no hover */
+.pf { transition: box-shadow .35s ease, transform .35s ease; }
+.pf:hover { transform: translateY(-4px); box-shadow: 0 14px 34px -14px rgb(31 111 219 / .55), 0 0 0 1px rgb(59 155 255 / .45); }
+.style-card .ph { transition: transform .3s ease, box-shadow .35s ease; }
+.style-card .ph:hover { box-shadow: 0 14px 30px -14px rgb(31 111 219 / .55), 0 0 0 1px rgb(59 155 255 / .45); }
+
+
+/* setas: preenchem de azul no hover */
+.ctrl { transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.ctrl:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.06); }
+
+/* cartões de avaliação: borda azul no hover */
+.review { transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+.review:hover { border-color: rgb(59 155 255 / .55); box-shadow: 0 12px 30px -18px rgb(31 111 219 / .5); transform: translateY(-3px); }
+
+/* formulário: brilho azul no campo selecionado */
+.field input:focus { box-shadow: 0 0 0 3px rgb(59 155 255 / .25), 0 0 22px -6px rgb(59 155 255 / .6); }
+
+/* link do Instagram: sublinhado azul que cresce */
+.about .link { position: relative; text-decoration: none; }
+.about .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.about .link:hover::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-img, .hero .brand, .hero h1, .hero .hero-sub, .lang, .hero-copy::before, .marquee b, .btn-wa, .lang button[aria-pressed="true"] { animation: none !important; }
+  .js .rv, .js .rv-zoom { opacity: 1; transform: none; transition: none; }
+  .h2::before, .about h2::before { transform: scaleX(1) !important; transition: none !important; }
+  .hero h1 .w, .hero .brand, .lead-form, .hero-inner::after { animation: none !important; }
+  .pf:hover, .review:hover, .ctrl:hover { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -83,276 +380,92 @@ img { max-width: 100%; display: block; }
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-wa" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C8.85 3 3 8.73 3 15.77c0 2.25.6 4.44 1.75 6.36L3 28.5l6.57-1.69a13.2 13.2 0 0 0 6.47 1.67C23.23 28.48 29 22.75 29 15.71 29 8.73 23.23 3 16.04 3Zm7.59 18.02c-.32.88-1.88 1.69-2.61 1.79-.68.1-1.54.14-2.48-.15-.57-.18-1.3-.42-2.24-.82-3.94-1.67-6.52-5.57-6.72-5.83-.2-.26-1.6-2.09-1.6-3.99 0-1.9 1.01-2.83 1.37-3.22.36-.39.78-.49 1.05-.49h.75c.24 0 .56-.09.88.65.32.75 1.1 2.64 1.2 2.83.1.2.16.42.03.68-.13.26-.2.42-.39.65-.2.23-.41.51-.59.68-.2.2-.4.41-.17.8.23.39 1.02 1.64 2.19 2.66 1.5 1.31 2.77 1.72 3.16 1.92.39.2.62.16.85-.1.23-.26.98-1.12 1.24-1.51.26-.39.52-.33.88-.2.36.13 2.29 1.06 2.68 1.25.39.2.65.29.75.46.1.16.1.94-.22 1.82Z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2.3a.6.6 0 0 1 1 0l2.6 5.4 5.9.8a.6.6 0 0 1 .3 1l-4.3 4.2 1 5.9a.6.6 0 0 1-.8.6L12 17.4l-5.3 2.8a.6.6 0 0 1-.8-.6l1-5.9-4.3-4.2a.6.6 0 0 1 .3-1l5.9-.8Z"/></symbol>
-    <symbol id="i-g" viewBox="0 0 48 48"><path fill="currentColor" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="currentColor" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="currentColor" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="currentColor" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-g" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
   </defs>
 </svg>
 
-<!-- ===================== TOPO ===================== -->
-<style>
-.top { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.25rem; padding-inline: var(--gut) max(16px, env(safe-area-inset-right, 0px)); padding-top: env(safe-area-inset-top, 0px); box-sizing: content-box; background: var(--bg); }
-.brand { font-family: var(--title); font-size: .8rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
-.lang { display: flex; gap: .25rem; }
-.lang button { min-width: 2.4rem; min-height: 2rem; padding: .2rem .55rem; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .1em; transition: color .2s, border-color .2s, background .2s; }
-.lang button:hover { color: var(--fg); border-color: var(--blue2); }
-.lang button[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: #fff; }
-
-.hero { position: relative; background: var(--bg); }
-.hero-media { position: relative; height: 52svh; min-height: 19rem; overflow: hidden; }
-.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; animation: zoomIn 2s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes zoomIn { from { transform: scale(1.08); opacity: .35; } to { transform: none; opacity: 1; } }
-/* degradê só nos últimos 25% da foto */
-.hero-media::after { content: ""; position: absolute; inset: auto 0 0; height: 25%; background: linear-gradient(180deg, transparent, var(--bg)); pointer-events: none; }
-.hero-copy { padding: 1.1rem var(--gut) 2.25rem; }
-.hero .eyebrow { margin-bottom: .6rem; }
-.hero .eyebrow svg { width: .95rem; height: .95rem; color: var(--blue2); }
-.hero h1 { font-size: clamp(2.05rem, 8.4vw, 4.4rem); line-height: 1.02; }
-.hero h1 .w { display: inline-block; animation: cai 1s cubic-bezier(.25, .8, .3, 1) both; animation-delay: calc(.35s + var(--i) * .14s); }
-@keyframes cai { 0% { opacity: 0; transform: translateY(-60px); } 70% { opacity: 1; transform: translateY(5px); } 100% { opacity: 1; transform: none; } }
-.hero-sub { margin-top: .75rem; max-width: 30rem; font-size: .98rem; line-height: 1.55; color: var(--muted); }
-.hero-acts { display: grid; gap: .35rem; margin-top: 1.25rem; }
-.hero-sub, .hero-acts, .hero .eyebrow { animation: sobe .9s cubic-bezier(.2, .7, .2, 1) both; }
-.hero .eyebrow { animation-delay: .2s; } .hero-sub { animation-delay: .95s; } .hero-acts { animation-delay: 1.1s; }
-@keyframes sobe { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.link-sec { justify-self: center; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .4rem .5rem; color: var(--sky); font-size: .9rem; font-weight: 500; text-decoration: none; }
-.link-sec svg { width: 1rem; height: 1rem; transition: transform .25s; }
-.link-sec:hover svg { transform: translateY(3px); }
-@media (min-width: 768px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; min-height: calc(88svh - 3.25rem); }
-  .hero-media { height: 100%; min-height: 34rem; }
-  .hero-img { object-position: 50% 35%; }
-  .hero-media::after { inset: 0 0 0 auto; width: 35%; height: auto; background: linear-gradient(90deg, transparent, var(--bg)); }
-  .hero-copy { padding: 3rem max(2rem, env(safe-area-inset-right, 0px)) 3rem 2.5rem; max-width: 36rem; }
-  .hero h1 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.4rem); }
-  .hero-sub { font-size: 1.06rem; }
-  .hero-acts { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 1rem; margin-top: 1.75rem; }
-  .link-sec { justify-self: start; }
-  .hero-acts .btn { white-space: nowrap; }
-}
-
-/* botão principal (mesmo do formulário) */
-.btn { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.5rem; padding: .9rem 1.5rem; border: 0; border-radius: 999px; background: var(--btn); color: #fff; font-size: .95rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; box-shadow: 0 10px 28px -12px rgb(59 155 255 / .7); transition: background .2s, transform .2s; }
-.btn:hover { background: #1A63C6; transform: translateY(-1px); }
-.btn svg { width: 1.3rem; height: 1.3rem; flex: none; }
-/* varredura de brilho sutil */
-.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%); transform: translateX(-120%); animation: varre 4.5s ease-in-out 2s infinite; pointer-events: none; }
-@keyframes varre { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-@media (max-width: 400px) { .btn { font-size: .85rem; letter-spacing: .03em; padding-inline: 1rem; } }
-
-/* letreiro em faixa azul */
-.marquee { display: flex; overflow: hidden; padding-block: .8rem; background: linear-gradient(90deg, #0A1E3D, #0F3A78 50%, #0A1E3D); border-block: 1px solid rgb(59 155 255 / .4); }
-.marquee-track { display: flex; flex: none; gap: 2rem; padding-right: 2rem; white-space: nowrap; animation: marquee 75s linear infinite; }
-.marquee span { display: inline-flex; gap: 2rem; font-size: .72rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: #DCE8FA; }
-.marquee b { color: var(--blue2); font-weight: 400; animation: ponto 2.4s ease-in-out infinite; }
-@keyframes ponto { 50% { color: #fff; text-shadow: 0 0 10px rgb(59 155 255 / .9); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-</style>
-<div class="top">
-  <p class="brand">Junior Tattoo</p>
+<header class="hero">
   <nav class="lang" data-a="aria-label:langAria" aria-label="Idioma">
-    <button type="button" data-lang="pt" aria-pressed="true" title="Português">PT</button>
-    <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
-    <button type="button" data-lang="es" aria-pressed="false" title="Español">ES</button>
+    <button type="button" data-lang="pt" aria-pressed="true" title="Português"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009C3B"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10Z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M10.9 9.1c2.7-.6 5.6-.2 8.2 1.4" stroke="#fff" stroke-width=".7" fill="none"/></svg>PT</button>
+    <button type="button" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="1.54" width="30" height="1.54"/><rect y="4.62" width="30" height="1.54"/><rect y="7.69" width="30" height="1.54"/><rect y="10.77" width="30" height="1.54"/><rect y="13.85" width="30" height="1.54"/><rect y="16.92" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3C3B6E"/></svg>EN</button>
+    <button type="button" data-lang="es" aria-pressed="false" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>ES</button>
   </nav>
-</div>
-<header class="hero" id="topo">
-  <div class="hero-media">
-    <img class="hero-img" src="assets/banner-junior.webp" srcset="assets/banner-junior-800.webp 800w, assets/banner-junior.webp 1080w" sizes="(min-width: 768px) 56vw, 100vw" width="1080" height="1350" fetchpriority="high" decoding="async" data-a="alt:heroAlt" alt="Junior, de óculos, fones e luvas, concentrado enquanto tatua sob a luminária do estúdio">
-  </div>
-  <div class="hero-copy">
-    <p class="eyebrow"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-t="heroEyebrow">Taubaté/SP • Estúdio privado</span></p>
-    <h1 data-t="h1">Realismo preto <span class="nw ac">&amp; cinza</span></h1>
-    <p class="hero-sub" data-t="heroSub">Tatuagens realistas em preto e cinza, com profundidade, contraste e riqueza de detalhes em cada projeto personalizado.</p>
-    <div class="hero-acts">
-      <a class="btn" href="#orcamento"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="orcBotao">Quero receber meu orçamento</span></a>
-      <a class="link-sec" href="#portfolio"><span data-t="verTrabalhos">Ver trabalhos</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+  <img class="hero-img" src="assets/banner-junior.webp" srcset="assets/banner-junior-800.webp 800w, assets/banner-junior.webp 1080w" sizes="(min-width: 768px) 56vw, 100vw" width="1080" height="1350" fetchpriority="high" decoding="async" data-a="alt:heroAlt" alt="Junior, de óculos, fones e luvas, concentrado enquanto tatua sob a luminária do estúdio">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="brand">Junior Tattoo</p>
+      <h1 data-t="h1">Realismo preto <span class="nw">&amp; cinza</span></h1>
+      <p class="hero-sub" data-t="heroSub">Tatuagens realistas em preto e cinza, com profundidade, contraste e riqueza de detalhes em cada projeto personalizado.</p>
     </div>
   </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 </header>
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
 <main>
-  <!-- ===================== 01 PROJETOS ===================== -->
-  <style>
-  .car { position: relative; }
-  .car-view { display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); padding: .25rem var(--gut) .5rem; margin-inline: calc(var(--gut) * -1); scrollbar-width: none;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 var(--gut), #000 calc(100% - 2.5rem), transparent); mask: linear-gradient(90deg, transparent, #000 var(--gut), #000 calc(100% - 2.5rem), transparent); }
-  .car-view::-webkit-scrollbar { display: none; }
-  .style-card { flex: 0 0 84vw; scroll-snap-align: start; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); overflow: hidden; }
-  @media (min-width: 640px) { .style-card { flex-basis: 46%; } }
-  @media (min-width: 1024px) { .style-card { flex-basis: 31%; } }
-  .style-card .ph { border-radius: 0; cursor: zoom-in; }
-  .style-card .txt { padding: 1rem 1.1rem 1.25rem; }
-  .style-card h3 { font-size: 1.15rem; letter-spacing: -.01em; }
-  .style-card p { margin-top: .35rem; font-size: .92rem; line-height: 1.5; color: var(--muted); }
-  .car-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; }
-  .dots { display: flex; gap: .4rem; }
-  .dots button { width: 1.75rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-  .dots button::before { content: ""; width: 100%; height: 3px; border-radius: 3px; background: rgb(156 203 255 / .25); transition: background .3s; }
-  .dots button[aria-current="true"]::before { background: var(--blue2); box-shadow: 0 0 10px rgb(59 155 255 / .6); }
-  .ctrls { display: flex; gap: .5rem; }
-  .ctrl { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--sky); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-  .ctrl:hover { background: var(--btn); border-color: var(--btn); color: #fff; }
-  .ctrl svg { width: 1.2rem; height: 1.2rem; }
-  </style>
-  <section class="projects band tex">
-    <div class="wrap sec">
-      <div class="head"><h2 class="sec-t"><span class="num">01 —</span><span data-t="projetos">Projetos recentes</span></h2></div>
-      <div class="car" id="car" data-a="aria-label:projetos" aria-label="Projetos recentes">
-        <div class="car-view" id="car-view"><div class="car-track" id="car-track" style="display:contents"></div></div>
-        <div class="car-nav">
-          <div class="dots" id="car-dots"></div>
-          <div class="ctrls">
-            <button type="button" class="ctrl" id="car-prev" data-a="aria-label:projAnt" aria-label="Projeto anterior"><svg><use href="#i-left"/></svg></button>
-            <button type="button" class="ctrl" id="car-next" data-a="aria-label:projProx" aria-label="Próximo projeto"><svg><use href="#i-right"/></svg></button>
-          </div>
+  <section class="projects">
+    <div class="wrap section">
+      <h2 class="h2" style="margin-bottom:2.5rem" data-t="projetos">Projetos recentes</h2>
+      <div id="car" data-a="aria-label:projetos" aria-label="Projetos recentes">
+        <div class="car-view" id="car-view"><div class="car-track" id="car-track"></div></div>
+        <div class="ctrls">
+          <button type="button" class="ctrl" id="car-prev" data-a="aria-label:projAnt" aria-label="Projeto anterior"><svg><use href="#i-left"/></svg></button>
+          <button type="button" class="ctrl" id="car-next" data-a="aria-label:projProx" aria-label="Próximo projeto"><svg><use href="#i-right"/></svg></button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 02 PORTFÓLIO (mosaico) ===================== -->
-  <style>
-  .ph { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--card); }
-  .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
-  /* fotos com folhagem verde: o verde vira azul-marinho nas bordas; o centro (pele e tatuagem) fica intacto */
-  .ph.verde img { filter: saturate(.72) contrast(1.08) brightness(.9); }
-  .ph.verde::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: color;
-    background: radial-gradient(ellipse 64% 60% at 50% 48%, transparent 34%, rgb(29 58 102 / .85) 72%, #1d3a66 100%); }
-  .ph.verde::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(ellipse 70% 64% at 50% 48%, transparent 40%, rgb(5 11 22 / .5) 74%, rgb(5 11 22 / .88) 100%); }
-  .ph.fechar img { transform: scale(1.18); }
-  .mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 2 * var(--gut) - .6rem) / 2 * 1.2); gap: .6rem; }
-  @media (min-width: 768px) { .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(13rem, 21vw, 18.5rem); gap: 1rem; } }
-  .tile { position: relative; display: block; padding: 0; border: 0; background: none; border-radius: var(--r); overflow: hidden; cursor: zoom-in; text-align: left; color: var(--fg); outline: 1px solid var(--line); outline-offset: -1px; }
-  .tile .ph { height: 100%; aspect-ratio: auto; border-radius: 0; }
-  .tile.f { grid-column: span 2; grid-row: span 2; }
-  .tile.w { grid-column: span 2; }
-  .tile.w .ph img { object-position: 50% 35%; }
-  .tile .cap { position: absolute; z-index: 2; inset: auto 0 0; padding: 2.5rem .85rem .75rem; background: linear-gradient(180deg, transparent, rgb(5 11 22 / .92)); font-family: var(--title); font-size: .82rem; font-weight: 700; letter-spacing: .01em; }
-  .tile.f .cap, .tile.w .cap { font-size: 1rem; padding-inline: 1.1rem; padding-bottom: 1rem; }
-  .tile:hover .ph img { transform: scale(1.05); }
-  .tile:hover .ph.fechar img { transform: scale(1.23); }
-  .tile-cta { display: flex; flex-direction: column; justify-content: flex-end; gap: .85rem; padding: 1rem; border: 1px solid rgb(59 155 255 / .4); border-radius: var(--r); text-decoration: none; color: var(--fg);
-    background: radial-gradient(120% 70% at 100% 0%, rgb(47 128 237 / .38), transparent 62%), var(--card); }
-  .tile-cta p { font-family: var(--title); font-size: clamp(1rem, .8rem + 1vw, 1.35rem); font-weight: 800; line-height: 1.15; }
-  .tile-cta span { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sky); }
-  .tile-cta span svg { width: 1rem; height: 1rem; }
-  </style>
-  <section class="tex" id="portfolio-wrap">
-    <div class="wrap sec" id="portfolio" data-a="aria-label:portfolio" aria-label="Portfólio">
-      <div class="head"><h2 class="sec-t"><span class="num">02 —</span><span data-t="pfTitulo">Portfólio</span></h2></div>
-      <div class="mosaic" id="grid"></div>
-    </div>
+  <section class="wrap section" id="portfolio" data-a="aria-label:portfolio" aria-label="Portfólio">
+    <h2 class="h2" style="margin-bottom:2.5rem" data-t="pfTitulo">Portfólio</h2>
+    <div class="grid" id="grid"></div>
   </section>
 
-  <!-- ===================== 03 O ARTISTA ===================== -->
-  <style>
-  .about { display: grid; gap: 1.75rem; }
-  @media (min-width: 768px) { .about { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: 3.5rem; } }
-  .about-card { padding: .6rem; border: 1px solid rgb(59 155 255 / .45); border-radius: calc(var(--r) + .5rem); background: var(--card); box-shadow: 0 30px 60px -34px rgb(31 111 219 / .7); max-width: 26rem; }
-  .about h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); line-height: 1.05; }
-  .about p.txt { margin-top: 1rem; color: var(--muted); max-width: 36rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-  .chip { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: rgb(11 27 49 / .8); font-size: .82rem; font-weight: 500; color: var(--fg); }
-  .chip::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--blue2); box-shadow: 0 0 8px rgb(59 155 255 / .8); }
-  .ig { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 1.5rem; padding: .5rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; color: var(--sky); font-size: .85rem; font-weight: 600; letter-spacing: .05em; text-decoration: none; transition: border-color .2s, color .2s; }
-  .ig:hover { border-color: var(--blue2); color: #fff; }
-  .ig svg { width: 1rem; height: 1rem; }
-  </style>
-  <section class="band tex" id="sobre">
-    <div class="wrap sec about">
-      <div class="about-card"><span class="ph verde fechar"><img src="assets/sobre-junior.webp" srcset="assets/sobre-junior-480.webp 480w, assets/sobre-junior.webp 800w" sizes="(min-width: 768px) 26rem, 90vw" width="800" height="1000" loading="lazy" decoding="async" data-a="alt:aboutAlt" alt="Junior sorrindo no estúdio, de camiseta preta e luva preta, em frente a uma parede de plantas"></span></div>
+  <section class="wrap section" id="sobre">
+    <div class="about">
+      <img class="about-img" src="assets/sobre-junior.webp" srcset="assets/sobre-junior-480.webp 480w, assets/sobre-junior.webp 800w" sizes="(min-width: 768px) 24rem, 22rem" width="800" height="1000" loading="lazy" decoding="async" data-a="alt:aboutAlt" alt="Junior sorrindo no estúdio, de camiseta preta e luva preta, em frente a uma parede de plantas">
       <div>
-        <p class="eyebrow"><span class="num">03 —</span><span data-t="eyArtista">O artista</span></p>
         <h2>Junior Tattoo</h2>
-        <p class="txt" data-t="sobre1">Sou o Junior, tatuador especializado em realismo preto e cinza.</p>
-        <p class="txt" data-t="sobre2">Cada projeto é criado de forma personalizada, a partir da sua ideia e da sua história, com atenção a cada sombra, textura e detalhe.</p>
-        <p class="txt" data-t="sobre3">Vamos juntos transformar suas ideias em arte?</p>
-        <div class="chips"><span class="chip" data-t="chip1">Realismo preto &amp; cinza</span><span class="chip">Taubaté/SP</span><span class="chip" data-t="chip3">Estúdio privado</span></div>
-        <a class="ig" href="https://www.instagram.com/juniortattuu/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>@juniortattuu</a>
+        <p data-t="sobre1">Sou o Junior, tatuador especializado em realismo preto e cinza.</p>
+        <p data-t="sobre2">Cada projeto é criado de forma personalizada, a partir da sua ideia e da sua história, com atenção a cada sombra, textura e detalhe.</p>
+        <p data-t="sobre3">Vamos juntos transformar suas ideias em arte?</p>
+        <a class="link" href="https://www.instagram.com/juniortattuu/" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-ig"/></svg>@juniortattuu</a>
       </div>
     </div>
   </section>
 
-  <!-- ===================== AVALIAÇÕES (aparece sozinha quando houver avaliações reais) ===================== -->
-  <style>
-  .rev-badge { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; }
-  .rev-badge .gl { width: 1.35rem; height: 1.35rem; color: var(--sky); }
-  .rev-num { font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--fg); }
-  .rev-badge span { font-size: .8rem; color: var(--muted); }
-  .rev-lead { margin-top: .75rem; color: var(--muted); max-width: 34rem; }
-  .reviews { margin-top: 1.75rem; display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; scrollbar-width: none; }
-  .reviews::-webkit-scrollbar { display: none; }
-  .review { flex: none; width: 84vw; max-width: 24rem; height: 31rem; scroll-snap-align: start; display: flex; flex-direction: column; padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
-  .review-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
-  .avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--btn); color: #fff; font-weight: 600; text-transform: uppercase; }
-  .review h3 { font: 600 1rem/1.3 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .review time { display: block; font-size: .75rem; color: var(--muted); }
-  .g-badge { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--line); color: var(--sky); }
-  .g-badge svg, .stars svg { width: 1rem; height: 1rem; }
-  .stars { display: flex; gap: .1rem; margin-top: 1.1rem; color: var(--sky); }
-  .review-text { margin-top: .9rem; font-size: .92rem; line-height: 1.6; overflow-y: auto; }
-  .review-text.clamp { display: -webkit-box; -webkit-line-clamp: 13; -webkit-box-orient: vertical; overflow: hidden; }
-  .review.has-photos .review-text.clamp { -webkit-line-clamp: 4; }
-  .more { align-self: flex-start; margin-top: .5rem; padding: 0; border: 0; background: none; color: var(--sky); font-size: .8rem; cursor: pointer; }
-  .review-photos { margin-top: auto; padding-top: 1rem; height: 14rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .4rem; }
-  .review-photo { padding: 0; border: 0; border-radius: .4rem; overflow: hidden; cursor: zoom-in; }
-  .review-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .rev-ctrls { display: flex; gap: .5rem; margin-top: 1rem; }
-  </style>
-  <section class="tex" id="avaliacoes" hidden>
-    <div class="wrap sec">
-      <a class="rev-badge" hidden href="#" target="_blank" rel="noopener noreferrer">
-        <svg class="gl" aria-hidden="true"><use href="#i-g"/></svg>
-        <b class="rev-num" data-t="nota">5,0</b>
-        <span class="stars" aria-hidden="true" id="badge-stars"></span>
-        <span data-t="avBadge">31 avaliações</span>
-      </a>
-      <h2 class="sec-t" data-t="avTitulo">O que dizem os clientes</h2>
-      <p class="rev-lead" data-t="avLead">Em breve, avaliações reais de quem já tatuou com o Junior, direto do Google.</p>
+
+  <section class="reviews-band" id="avaliacoes">
+    <div class="wrap section">
+      <div style="text-align:center">
+        <a class="rev-badge" hidden href="#" target="_blank" rel="noopener noreferrer">
+          <svg class="gl" aria-hidden="true"><use href="#i-g"/></svg>
+          <b class="rev-num" data-t="nota">5,0</b>
+          <span class="stars" aria-hidden="true" id="badge-stars"></span>
+          <span data-t="avBadge">31 avaliações</span>
+        </a>
+        <h2 class="h2" data-t="avTitulo">O que dizem os clientes</h2>
+        <p class="lead" data-t="avLead">Em breve, avaliações reais de quem já tatuou com o Junior, direto do Google.</p>
+      </div>
       <div id="reviews-box">
         <div class="reviews" id="reviews" data-a="aria-label:avAria" aria-label="Avaliações de clientes"></div>
-        <div class="rev-ctrls">
+        <div class="ctrls" style="margin-top:1rem">
           <button type="button" class="ctrl" id="rev-prev" data-a="aria-label:avAnt" aria-label="Avaliação anterior"><svg><use href="#i-left"/></svg></button>
           <button type="button" class="ctrl" id="rev-next" data-a="aria-label:avProx" aria-label="Próxima avaliação"><svg><use href="#i-right"/></svg></button>
         </div>
       </div>
-      <div style="margin-top:1.5rem" hidden>
-        <a class="ig" href="#" target="_blank" rel="noopener noreferrer"><span data-t="avLink">Ver todas as avaliações no Google</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <div style="margin-top:2.25rem;text-align:center" hidden>
+        <a class="link" href="#" target="_blank" rel="noopener noreferrer"><span data-t="avLink">Ver todas as avaliações no Google</span><svg class="icon"><use href="#i-ext"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 04 ORÇAMENTO ===================== -->
-  <style>
-  .quote-card { max-width: 40rem; padding: 1.5rem 1.15rem; border: 1px solid var(--line); border-radius: calc(var(--r) + .5rem); background: linear-gradient(180deg, var(--card), rgb(11 27 49 / .55)); box-shadow: 0 30px 70px -40px rgb(31 111 219 / .6); }
-  @media (min-width: 768px) { .quote-card { margin-inline: auto; padding: 2.5rem; } }
-  .quote h2 { font-size: clamp(1.3rem, .62rem + 3vw, 2.3rem); line-height: 1.12; }
-  .quote .lead { margin-top: .9rem; color: var(--muted); }
-  .quote strong { color: var(--sky); font-weight: 600; }
-  .quote .sub { margin-top: .6rem; font-size: .92rem; color: var(--muted); }
-  .arrow-down { display: inline-block; width: 1rem; height: 1rem; margin-left: .15rem; vertical-align: -.2em; color: var(--blue2); animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateY(3px); } }
-  .lead-form { margin-top: 1.5rem; display: grid; gap: 1rem; }
-  .field label { display: block; margin-bottom: .4rem; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
-  .field input { width: 100%; min-height: 3.25rem; padding: .85rem 1rem; border: 1px solid rgb(96 165 250 / .35); border-radius: .6rem; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; transition: border-color .2s, box-shadow .2s; }
-  .field input::placeholder { color: #7A8CA3; }
-  .field input:focus { outline: none; border-color: var(--blue2); box-shadow: 0 0 0 3px rgb(59 155 255 / .25); }
-  .field input[aria-invalid="true"] { border-color: #ef6b6b; }
-  .field-err { margin-top: .35rem; font-size: .8rem; color: #ff9b9b; }
-  .field-err:empty { display: none; }
-  .form-ok { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .6rem; color: var(--sky); font-size: .9rem; text-align: center; }
-  .lead-form .btn { width: 100%; margin-top: .25rem; font-family: inherit; }
-  </style>
-  <section class="quote tex" id="orcamento">
-    <div class="wrap sec">
-      <div class="quote-card">
-        <p class="eyebrow"><span class="num">04 —</span><span data-t="eyOrc">Orçamento</span></p>
-        <h2 data-t="orcTitulo">Qual o valor médio de uma tatuagem com o Junior?</h2>
+  <section class="quote" id="orcamento">
+    <div class="wrap section">
+      <div class="quote-box">
+        <h2 class="h2" data-t="orcTitulo">Qual o valor médio de uma tatuagem com o Junior?</h2>
         <p class="lead" data-t="orcTexto">Uma tatuagem com o <strong>Junior</strong> custa em média de <strong class="nw">R$1.200 a R$1.500</strong>, <strong>sessão de 6 a 8 horas</strong>.</p>
-        <p class="sub"><span data-t="orcSub">Solicite seu orçamento se cadastrando abaixo</span> <svg class="arrow-down" aria-hidden="true"><use href="#i-down"/></svg></p>
+        <p class="lead" style="max-width:none;margin-top:.75rem"><span data-t="orcSub">Solicite seu orçamento se cadastrando abaixo</span> <svg class="arrow-down" aria-hidden="true"><use href="#i-down"/></svg></p>
         <form class="lead-form" id="lead-form" novalidate>
           <div class="field">
             <label for="f-nome" data-t="fNome">Nome</label>
@@ -365,64 +478,23 @@ img { max-width: 100%; display: block; }
             <p class="field-err" id="e-tel" aria-live="polite"></p>
           </div>
           <p class="form-ok" id="form-ok" role="status" hidden></p>
-          <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="orcBotao">Quero receber meu orçamento</span></button>
+          <button type="submit" class="btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="orcBotao">Quero receber meu orçamento</span></button>
         </form>
       </div>
     </div>
   </section>
 </main>
 
-<!-- ===================== RODAPÉ + CTA FIXO ===================== -->
-<style>
-footer { border-top: 1px solid var(--line); background: var(--bg); }
-.foot { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding-block: 1.75rem 6rem; text-align: center; }
-@media (min-width: 768px) { .foot { padding-bottom: 1.75rem; } }
-.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1rem; }
-.foot-brand { font-family: var(--title); font-size: .9rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-.foot-local { color: var(--sky); font-size: .88rem; }
-.foot-ig { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
-.foot-ig:hover { color: var(--sky); }
-.foot-ig svg { width: 1rem; height: 1rem; }
-.copy { font-size: .75rem; color: #8FA3BC; }
-/* CTA fixo no celular: aparece depois do topo e some quando o formulário está na tela */
-.sticky { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: .6rem var(--gut) calc(.6rem + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, transparent, rgb(5 11 22 / .92) 35%); transform: translateY(110%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.sticky.on { transform: none; }
-.sticky .btn { min-height: 3.25rem; width: 100%; }
-@media (min-width: 768px) { .sticky { display: none; } }
-</style>
 <footer>
   <div class="wrap foot">
     <div class="foot-row">
       <p class="foot-brand">Junior Tattoo</p>
-      <span class="foot-local">Taubaté/SP</span>
-      <a class="foot-ig" href="https://www.instagram.com/juniortattuu/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>@juniortattuu</a>
+      <span class="foot-links"><a href="https://www.instagram.com/juniortattuu/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>@juniortattuu</a></span>
     </div>
     <p class="copy">© <span id="year">2026</span> Junior Tattoo. <span data-t="direitos">Todos os direitos reservados.</span></p>
   </div>
 </footer>
-<div class="sticky" id="sticky" aria-hidden="true">
-  <a class="btn" href="#orcamento" tabindex="-1"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="orcBotao">Quero receber meu orçamento</span></a>
-</div>
 
-<!-- ===================== FOTO AMPLIADA ===================== -->
-<style>
-.lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(3 7 18 / .95); }
-.lb-media img { max-width: 92vw; max-height: 76svh; width: auto; height: auto; border-radius: .6rem; border: 1px solid var(--line); }
-.lb-media img.verde { filter: saturate(.72) contrast(1.08) brightness(.93); }
-.lb-btn { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 999px; background: rgb(11 27 49 / .9); color: var(--sky); cursor: pointer; }
-.lb-btn:hover { border-color: var(--blue2); color: #fff; }
-.lb-btn svg { width: 1.4rem; height: 1.4rem; }
-.lb-close { top: calc(.85rem + env(safe-area-inset-top, 0px)); right: calc(.85rem + env(safe-area-inset-right, 0px)); }
-.lb-prev { left: calc(.6rem + env(safe-area-inset-left, 0px)); }
-.lb-next { right: calc(.6rem + env(safe-area-inset-right, 0px)); }
-.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
-.lb-caption { position: absolute; left: max(1rem, env(safe-area-inset-left, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--fg); font-size: .88rem; line-height: 1.4; }
-
-/* aparições ao rolar (só com JavaScript; sem ele tudo aparece) */
-.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
-.js .rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; } .sticky { transition: none; } }
-</style>
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" data-a="aria-label:lbAria" aria-label="Foto ampliada" hidden>
   <button type="button" class="lb-btn lb-close" id="lb-close" data-a="aria-label:lbFechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
   <button type="button" class="lb-btn lb-prev" id="lb-prev" data-a="aria-label:lbAnt" aria-label="Foto anterior"><svg><use href="#i-left"/></svg></button>
@@ -433,7 +505,8 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 
 <script>
 /* ============ CONTEÚDO ============
-   Fotos: "assets/nome.webp" (cada uma tem uma versão menor "-480" para celular). */
+   Fotos: "assets/nome.webp" (cada uma tem uma versão menor "-480" para celular).
+   Avaliações: da mais recente para a mais antiga; as que têm foto aparecem primeiro. */
 const site = {
   whatsapp: "https://wa.me/5512981797161",
   /* cada cadastro do formulário é enviado para este webhook do Make */
@@ -445,12 +518,15 @@ const site = {
     { img: "assets/leo-25c.webp" },
     { img: "assets/leo-27b.webp" },
   ],
-  /* Avaliações reais do Google: { nome: "Nome", meses: 2, texto: "...", fotos: ["assets/avaliacao-nome-1.webp"] }
-     Enquanto a lista estiver vazia, a seção fica oculta. */
-  avaliacoes: [],
-  /* portfólio em mosaico — descrições em TXT.*.portfolio e legendas curtas em TXT.*.pfCurto, na mesma ordem.
-     Posições 1, 7 = bloco grande; 4, 10 = bloco largo; o 12º bloco é o convite para o orçamento. */
-  portfolio: ["14", "24c", "21c", "20", "18c", "23c", "13", "17", "22c", "16", "26"].map((n) => `assets/leo-${n}.webp`),
+  /* Avaliações do Google (texto original, em português). meses = há quantos meses.
+     Para mostrar fotos: fotos: ["assets/avaliacao-nome-1.webp", ...] */
+  /* ESPAÇOS RESERVADOS — trocar pelas avaliações reais do Google:
+     { nome: "Nome", meses: 2, texto: "...", fotos: ["assets/avaliacao-nome-1.webp"] } */
+  avaliacoes: [
+    { exemplo: true }, { exemplo: true, foto: true }, { exemplo: true }, { exemplo: true },
+  ],
+  /* portfólio — descrições em TXT.*.portfolio, na mesma ordem (cada foto tem uma versão "-480" para celular) */
+  portfolio: ["13", "18c", "24c", "16", "17", "20", "21c", "22c", "23c", "26", "14"].map((n) => `assets/leo-${n}.webp`),
 };
 
 /* ============ TEXTOS (PT / EN / ES) ============
@@ -462,8 +538,6 @@ const TXT = {
     msg: "Olá, Júnior, vim pelo site e quero fazer meu orçamento.",
     rev: { tempo: (n) => `há ${n} ${n === 1 ? "mês" : "meses"}`, mais: "Ler mais", menos: "Ler menos", googleAria: "Avaliação do Google", starsAria: "5 de 5 estrelas", foto: "Foto enviada pelo cliente na avaliação", exNome: "Nome do cliente", exTempo: "Espaço reservado", exTexto: "Aqui vai aparecer uma avaliação real de cliente, copiada do Google. Este cartão é apenas um espaço reservado para mostrar onde as avaliações ficarão.", exFoto: "Foto do cliente" },
     form: { nome: "Nome", tel: "Telefone", errNome: "Digite seu nome.", errTel: "Digite um telefone válido com DDD.", ok: "Recebemos seu contato! Continue a conversa no WhatsApp.", abrir: "Abrir WhatsApp →" },
-    pfCurto: ["Nossa Senhora Aparecida", "Gueixa", "Pomba e anjinho", "Santa Ceia", "Medalha de São Bento", "Hórus", "Jesus", "Anjo", "Lettering", "Leão", "Coringa"],
-    cta: { txt: "Gostou do trabalho? Seu projeto pode ser o próximo.", btn: "Quero meu orçamento" },
     ampliar: "Ampliar: ",
     marquee: ["REALISMO", "PRETO & CINZA", "DETALHISMO", "PROFUNDIDADE", "CONTRASTE", "PROJETOS PERSONALIZADOS", "EXCLUSIVIDADE"],
     estilos: [
@@ -473,17 +547,17 @@ const TXT = {
       ["Águia realista", "Águia em realismo preto e cinza com o escudo do Corinthians, na panturrilha.", "Águia realista com o escudo do Corinthians na panturrilha"],
     ],
     portfolio: [
-      "Nossa Senhora Aparecida com a Basílica de Aparecida e um ciclista, na panturrilha",
-      "Gueixa com flor no cabelo e ondas japonesas, em realismo preto e cinza",
-      "Pomba, sagrado coração e anjinho em oração, em realismo preto e cinza",
-      "Santa Ceia em realismo preto e cinza no antebraço",
-      "Medalha de São Bento com guerreiro encapuzado, espada e escudo no antebraço",
-      "Hórus egípcio com ankh e hieróglifos, em realismo preto e cinza",
       "Jesus com coroa de espinhos e figura caminhando em direção à luz, no antebraço",
-      "Anjo com auréola e asas abertas no antebraço",
-      "Lettering caligráfico com sombreado na perna",
+      "Medalha de São Bento com guerreiro encapuzado, espada e escudo no antebraço",
+      "Gueixa com flor no cabelo e ondas japonesas, em realismo preto e cinza",
       "Leão com cruz na testa e as três cruzes do Calvário no braço",
+      "Anjo com auréola e asas abertas no antebraço",
+      "Santa Ceia em realismo preto e cinza no antebraço",
+      "Pomba, sagrado coração e anjinho em oração, em realismo preto e cinza",
+      "Lettering caligráfico com sombreado na perna",
+      "Hórus egípcio com ankh e hieróglifos, em realismo preto e cinza",
       "Coringa segurando um boneco do Batman, em realismo preto e cinza",
+      "Nossa Senhora Aparecida com a Basílica de Aparecida e um ciclista, na panturrilha",
     ],
     t: {}, a: {}, /* lidos da própria página */
   },
@@ -493,8 +567,6 @@ const TXT = {
     msg: "Hi Júnior, I came from your website and I'd like to get a quote.",
     rev: { tempo: (n) => `${n} month${n === 1 ? "" : "s"} ago`, mais: "Read more", menos: "Read less", googleAria: "Google review", starsAria: "5 out of 5 stars", foto: "Photo posted by the client with the review", exNome: "Client name", exTempo: "Placeholder", exTexto: "A real client review, copied from Google, will appear here. This card is only a placeholder showing where reviews will go.", exFoto: "Client photo" },
     form: { nome: "Name", tel: "Phone", errNome: "Please enter your name.", errTel: "Please enter a valid phone number with area code.", ok: "We got your details! Continue the conversation on WhatsApp.", abrir: "Open WhatsApp →" },
-    pfCurto: ["Our Lady of Aparecida", "Geisha", "Dove and cherub", "The Last Supper", "Saint Benedict medal", "Horus", "Jesus", "Angel", "Lettering", "Lion", "Joker"],
-    cta: { txt: "Like the work? Your project could be next.", btn: "Get my quote" },
     ampliar: "Enlarge: ",
     marquee: ["REALISM", "BLACK & GREY", "ATTENTION TO DETAIL", "DEPTH", "CONTRAST", "CUSTOM PROJECTS", "EXCLUSIVITY"],
     estilos: [
@@ -504,21 +576,20 @@ const TXT = {
       ["Realistic eagle", "Black and grey realism eagle with the Corinthians crest, on the calf.", "Realistic eagle with the Corinthians crest on the calf"],
     ],
     portfolio: [
-      "Our Lady of Aparecida with the Aparecida Basilica and a cyclist, on the calf",
-      "Geisha with a flower in her hair and Japanese waves, black and grey realism",
-      "Dove, sacred heart and praying cherub, black and grey realism",
-      "The Last Supper in black and grey realism on the forearm",
-      "Saint Benedict medal with a hooded warrior, sword and shield on the forearm",
-      "Egyptian Horus with an ankh and hieroglyphs, black and grey realism",
       "Jesus with a crown of thorns and a figure walking toward the light, on the forearm",
-      "Angel with a halo and open wings on the forearm",
-      "Calligraphic lettering with shading on the leg",
+      "Saint Benedict medal with a hooded warrior, sword and shield on the forearm",
+      "Geisha with a flower in her hair and Japanese waves, black and grey realism",
       "Lion with a cross on its forehead and the three crosses of Calvary on the arm",
+      "Angel with a halo and open wings on the forearm",
+      "The Last Supper in black and grey realism on the forearm",
+      "Dove, sacred heart and praying cherub, black and grey realism",
+      "Calligraphic lettering with shading on the leg",
+      "Egyptian Horus with an ankh and hieroglyphs, black and grey realism",
       "Joker holding a Batman doll, black and grey realism",
+      "Our Lady of Aparecida with the Aparecida Basilica and a cyclist, on the calf",
     ],
     t: {
-      h1: 'Black <span class="nw ac">&amp; grey</span> realism',
-      heroEyebrow: "Taubaté/SP • Private studio", verTrabalhos: "See work", eyArtista: "The artist", eyOrc: "Quote", chip1: "Black &amp; grey realism", chip3: "Private studio",
+      h1: 'Black <span class="nw">&amp; grey</span> realism',
       heroSub: "Black and grey realistic tattoos with depth, contrast and rich detail in every custom project.",
       projetos: "Recent projects", pfTitulo: "Portfolio",
       sobre1: "I'm Junior, a tattoo artist specializing in black and grey realism.",
@@ -543,8 +614,6 @@ const TXT = {
     msg: "Hola, Júnior, vengo del sitio web y quiero pedir mi presupuesto.",
     rev: { tempo: (n) => `hace ${n} ${n === 1 ? "mes" : "meses"}`, mais: "Leer más", menos: "Leer menos", googleAria: "Reseña de Google", starsAria: "5 de 5 estrellas", foto: "Foto enviada por el cliente en la reseña", exNome: "Nombre del cliente", exTempo: "Espacio reservado", exTexto: "Aquí aparecerá una reseña real de un cliente, copiada de Google. Esta tarjeta es solo un espacio reservado para mostrar dónde irán las reseñas.", exFoto: "Foto del cliente" },
     form: { nome: "Nombre", tel: "Teléfono", errNome: "Escribe tu nombre.", errTel: "Escribe un teléfono válido con código de área.", ok: "¡Recibimos tus datos! Continúa la conversación por WhatsApp.", abrir: "Abrir WhatsApp →" },
-    pfCurto: ["Nuestra Señora Aparecida", "Geisha", "Paloma y angelito", "La Última Cena", "Medalla de San Benito", "Horus", "Jesús", "Ángel", "Lettering", "León", "Joker"],
-    cta: { txt: "¿Te gusta el trabajo? Tu proyecto puede ser el próximo.", btn: "Quiero mi presupuesto" },
     ampliar: "Ampliar: ",
     marquee: ["REALISMO", "NEGRO & GRIS", "DETALLISMO", "PROFUNDIDAD", "CONTRASTE", "PROYECTOS PERSONALIZADOS", "EXCLUSIVIDAD"],
     estilos: [
@@ -554,21 +623,20 @@ const TXT = {
       ["Águila realista", "Águila en realismo negro y gris con el escudo del Corinthians, en la pantorrilla.", "Águila realista con el escudo del Corinthians en la pantorrilla"],
     ],
     portfolio: [
-      "Nuestra Señora Aparecida con la Basílica de Aparecida y un ciclista, en la pantorrilla",
-      "Geisha con flor en el cabello y olas japonesas, en realismo negro y gris",
-      "Paloma, sagrado corazón y angelito en oración, en realismo negro y gris",
-      "La Última Cena en realismo negro y gris en el antebrazo",
-      "Medalla de San Benito con guerrero encapuchado, espada y escudo en el antebrazo",
-      "Horus egipcio con anj y jeroglíficos, en realismo negro y gris",
       "Jesús con corona de espinas y una figura caminando hacia la luz, en el antebrazo",
-      "Ángel con aureola y alas abiertas en el antebrazo",
-      "Lettering caligráfico con sombreado en la pierna",
+      "Medalla de San Benito con guerrero encapuchado, espada y escudo en el antebrazo",
+      "Geisha con flor en el cabello y olas japonesas, en realismo negro y gris",
       "León con una cruz en la frente y las tres cruces del Calvario en el brazo",
+      "Ángel con aureola y alas abiertas en el antebrazo",
+      "La Última Cena en realismo negro y gris en el antebrazo",
+      "Paloma, sagrado corazón y angelito en oración, en realismo negro y gris",
+      "Lettering caligráfico con sombreado en la pierna",
+      "Horus egipcio con anj y jeroglíficos, en realismo negro y gris",
       "Joker sosteniendo un muñeco de Batman, en realismo negro y gris",
+      "Nuestra Señora Aparecida con la Basílica de Aparecida y un ciclista, en la pantorrilla",
     ],
     t: {
-      h1: 'Realismo en negro <span class="nw ac">y gris</span>',
-      heroEyebrow: "Taubaté/SP • Estudio privado", verTrabalhos: "Ver trabajos", eyArtista: "El artista", eyOrc: "Presupuesto", chip1: "Realismo en negro y gris", chip3: "Estudio privado",
+      h1: 'Realismo en negro <span class="nw">y gris</span>',
       heroSub: "Tatuajes realistas en negro y gris, con profundidad, contraste y gran riqueza de detalles en cada proyecto personalizado.",
       projetos: "Proyectos recientes", pfTitulo: "Portafolio",
       sobre1: "Soy Junior, tatuador especializado en realismo en negro y gris.",
@@ -589,21 +657,16 @@ const TXT = {
   },
 };
 
-
 /* ============ CÓDIGO ============ */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let L = TXT.pt;
 const STARS = '<svg aria-hidden="true"><use href="#i-star"/></svg>'.repeat(5);
-/* fotos com folhagem verde ao fundo: recebem o tratamento azul; "fechar" = recorte mais fechado */
-const VERDE = new Set(["15c", "19c", "25c", "13", "18c", "16", "17", "22c", "26"].map((n) => `assets/leo-${n}.webp`));
-const FECHAR = new Set(["15c", "19c", "22c"].map((n) => `assets/leo-${n}.webp`));
 
 function photo(src, alt, sizes, lazy = true) {
   const small = src.replace(/\.webp$/, "-480.webp");
-  const cls = (VERDE.has(src) ? " verde" : "") + (FECHAR.has(src) ? " fechar" : "");
-  return `<span class="ph${cls}"><img src="${src}" srcset="${small} 480w, ${src} 900w" sizes="${sizes}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async" draggable="false"></span>`;
+  return `<span class="ph"><img src="${src}" srcset="${small} 480w, ${src} 900w" sizes="${sizes}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async" draggable="false"></span>`;
 }
 
 /* --- render --- */
@@ -612,18 +675,15 @@ function renderMarquee() {
   $("marquee").innerHTML = w.map((x) => `<span>${esc(x)} <b>•</b></span>`).join("");
 }
 function renderCarousel() {
-  $("car-track").innerHTML = site.estilos.map((e, i) => { const [tit, txt, alt] = L.estilos[i];
-    return `<article class="style-card">${photo(e.img, alt, "(min-width: 1024px) 23rem, (min-width: 640px) 46vw, 84vw")}<div class="txt"><h3>${esc(tit)}</h3><p>${esc(txt)}</p></div></article>`; }).join("");
-  $("car-dots").innerHTML = site.estilos.map((e, i) => `<button type="button" aria-label="${i + 1}" aria-current="${i === 0}"></button>`).join("");
+  const card = (e, i) => { const [tit, txt, alt] = L.estilos[i]; return `<article class="style-card">${photo(e.img, alt, "(min-width: 640px) 19rem, 15rem")}<h3>${esc(tit)}</h3><p>${esc(txt)}</p></article>`; };
+  $("car-track").innerHTML = [0, 1, 2, 3].map((c) => `<div class="car-copy"${c ? ' aria-hidden="true"' : ""}>${site.estilos.map(card).join("")}</div>`).join("");
 }
-const TAM = (i) => (i % 6 === 0 ? "f" : i % 6 === 3 ? "w" : "");
 function renderGrid() {
   $("grid").innerHTML = site.portfolio.map((src, i) =>
-    `<button type="button" class="tile ${TAM(i)}" data-i="${i}" aria-label="${esc(L.ampliar + L.portfolio[i])}">${photo(src, L.portfolio[i], TAM(i) ? "(min-width: 768px) 36rem, 92vw" : "(min-width: 768px) 18rem, 46vw")}<span class="cap" aria-hidden="true">${esc(L.pfCurto[i])}</span></button>`).join("")
-    + `<a class="tile-cta" href="#orcamento"><p>${esc(L.cta.txt)}</p><span>${esc(L.cta.btn)} <svg aria-hidden="true"><use href="#i-right"/></svg></span></a>`;
+    `<button type="button" class="pf" data-i="${i}" aria-label="${esc(L.ampliar + L.portfolio[i])}">${photo(src, L.portfolio[i], "(min-width: 768px) 23rem, 50vw")}</button>`).join("");
 }
 
-/* --- título do topo: cada palavra "cai" (o texto continua o mesmo) --- */
+/* --- título do topo: cada palavra vira um bloco que "cai" (o texto continua o mesmo) --- */
 function quebraTitulo() {
   const h1 = document.querySelector(".hero h1"); let i = 0;
   [...h1.childNodes].forEach((n) => {
@@ -651,63 +711,81 @@ function setLang(code, first) {
   document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = L.t[el.dataset.t] ?? TXT.pt.t[el.dataset.t]; });
   document.querySelectorAll("[data-a]").forEach((el) => { const [attr, k] = el.dataset.a.split(":"); el.setAttribute(attr, L.a[k] ?? TXT.pt.a[k]); });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === code)));
+  document.querySelectorAll(".js-wa").forEach((a) => { a.href = `${site.whatsapp}?text=${encodeURIComponent(L.msg)}`; });
   renderMarquee(); renderReviews(); quebraTitulo();
   if (first) { renderCarousel(); renderGrid(); return; }
-  /* carrossel e mosaico: só troca textos, sem recriar (não perde posição) */
+  /* carrossel e grade: só troca textos, sem recriar (não perde posição) */
   document.querySelectorAll("#car-track .style-card").forEach((c, i) => {
-    const [tit, txt, alt] = L.estilos[i];
+    const [tit, txt, alt] = L.estilos[i % site.estilos.length];
     c.querySelector("h3").textContent = tit; c.querySelector("p").textContent = txt; c.querySelector("img").alt = alt;
   });
-  document.querySelectorAll("#grid .tile").forEach((b) => { const i = +b.dataset.i; b.setAttribute("aria-label", L.ampliar + L.portfolio[i]); b.querySelector("img").alt = L.portfolio[i]; b.querySelector(".cap").textContent = L.pfCurto[i]; });
-  const cta = document.querySelector("#grid .tile-cta");
-  cta.querySelector("p").textContent = L.cta.txt; cta.querySelector("span").firstChild.textContent = L.cta.btn + " ";
+  document.querySelectorAll("#grid .pf").forEach((b) => { const alt = L.portfolio[+b.dataset.i]; b.setAttribute("aria-label", L.ampliar + alt); b.querySelector("img").alt = alt; });
 }
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 /* abre em português; ?lang=en ou ?lang=es no endereço já abre no idioma */
 setLang((location.search.match(/[?&]lang=(pt|en|es)\b/) || [])[1] || "pt", true);
 $("year").textContent = new Date().getFullYear();
 
-/* --- carrossel: rolagem nativa com encaixe, pontos de progresso, setas e teclado --- */
+/* --- carrossel de projetos: contínuo, pausa no hover, arrasto e setas --- */
 (function () {
-  const view = $("car-view"), box = $("car"), dots = $("car-dots");
-  const cards = () => [...view.querySelectorAll(".style-card")];
-  const atual = () => { const cs = cards(), x = view.scrollLeft; let best = 0, d = 1e9; cs.forEach((c, i) => { const dd = Math.abs(c.offsetLeft - cs[0].offsetLeft - x); if (dd < d) { d = dd; best = i; } }); return view.scrollLeft + view.clientWidth >= view.scrollWidth - 4 ? cs.length - 1 : best; };
-  const ir = (i) => { const cs = cards(); i = (i + cs.length) % cs.length; view.scrollTo({ left: cs[i].offsetLeft - cs[0].offsetLeft, behavior: reduced ? "auto" : "smooth" }); };
-  let raf = 0;
-  view.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const a = atual(); [...dots.children].forEach((d, i) => d.setAttribute("aria-current", String(i === a))); }); }, { passive: true });
-  dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { parar(); ir([...dots.children].indexOf(b)); } });
-  $("car-prev").onclick = () => { parar(); ir(atual() - 1); };
-  $("car-next").onclick = () => { parar(); ir(atual() + 1); };
-  view.tabIndex = 0;
-  view.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); parar(); ir(atual() + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); parar(); ir(atual() - 1); } });
-  /* avança sozinho devagar até a pessoa mexer */
-  let timer = null, visivel = false;
-  const parar = () => { clearInterval(timer); timer = null; };
-  ["touchstart", "pointerdown", "wheel"].forEach((ev) => view.addEventListener(ev, parar, { passive: true }));
-  new IntersectionObserver((es) => { visivel = es[0].isIntersecting; }, { threshold: .4 }).observe(view);
-  if (!reduced) timer = setInterval(() => { if (visivel && !document.hidden && $("lb").hidden) ir(atual() + 1); }, 6000);
+  const track = $("car-track"), view = $("car-view"), box = $("car");
+  const copy = () => track.firstElementChild;
+  const st = { paused: false, pos: 0, target: null, drag: null, moved: 0 };
+  /* largura lida pelo ResizeObserver (sem forçar layout na carga da página) */
+  let w = 0, visible = true, last = performance.now();
+  new ResizeObserver((en) => { const b = en[0].borderBoxSize; w = b && b[0] ? b[0].inlineSize : en[0].contentRect.width; }).observe(copy());
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { rootMargin: "100px" }).observe(view);
+  function tick(ts) {
+    const dt = Math.min((ts - last) / 1000, 0.1); last = ts;
+    if (w > 0 && visible) {
+      if (st.drag) {}
+      else if (st.target !== null) { const d = st.target - st.pos; if (Math.abs(d) < .5) { st.pos = st.target; st.target = null; } else st.pos += d * Math.min(1, dt * 9); }
+      else if (!st.paused && !reduced && $("lb").hidden) st.pos += (w / 48) * dt;
+      const wrapBy = st.pos >= w ? -w : st.pos < 0 ? w : 0;
+      if (wrapBy) { st.pos += wrapBy; if (st.target !== null) st.target += wrapBy; if (st.drag) st.drag.pos += wrapBy; }
+      track.style.transform = `translate3d(${-st.pos}px,0,0)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  const step = (dir) => { const c = track.querySelector(".style-card"); st.target = (st.target ?? st.pos) + dir * (c ? c.offsetWidth : 280); };
+  $("car-prev").onclick = () => step(-1);
+  $("car-next").onclick = () => step(1);
+  /* a rolagem continua com o mouse em cima; só para enquanto a foto está ampliada */
+  box.addEventListener("mouseleave", () => { st.drag = null; view.classList.remove("dragging"); });
+  box.addEventListener("focusin", () => st.paused = true);
+  box.addEventListener("focusout", () => st.paused = false);
+  view.addEventListener("pointerdown", (e) => { st.drag = { x: e.clientX, pos: st.pos }; st.target = null; st.moved = 0; view.classList.add("dragging"); });
+  view.addEventListener("pointermove", (e) => { if (st.drag) { st.moved = Math.max(st.moved, Math.abs(e.clientX - st.drag.x)); st.pos = st.drag.pos - (e.clientX - st.drag.x); } });
+  /* clique na foto amplia (arrastar não conta como clique) */
   view.addEventListener("click", (e) => {
-    const ph = e.target.closest(".style-card .ph"); if (!ph) return;
-    const i = cards().indexOf(ph.closest(".style-card"));
+    const ph = e.target.closest(".style-card .ph"); if (!ph || st.moved > 6) return;
+    const i = [...track.querySelectorAll(".style-card")].indexOf(ph.closest(".style-card")) % site.estilos.length;
     window.abrirFoto(site.estilos[i].img, L.estilos[i][2], ph);
   });
+  const end = () => { st.drag = null; view.classList.remove("dragging"); };
+  view.addEventListener("pointerup", end);
+  view.addEventListener("pointercancel", end);
 })();
 
-/* --- avaliações (seção só aparece quando houver avaliações reais) --- */
+/* --- avaliações --- */
 function renderReviews() {
   const box = $("reviews");
+  /* com foto primeiro; o resto mantém a ordem (mais recentes primeiro) */
   const order = site.avaliacoes.map((a, i) => i).sort((x, y) => !!(site.avaliacoes[y].fotos || []).length - !!(site.avaliacoes[x].fotos || []).length);
   box.innerHTML = order.map((i) => {
     const a = site.avaliacoes[i];
+    if (a.exemplo) return `<article class="review placeholder${a.foto ? " has-photos" : ""}"><div class="review-head"><div class="avatar" aria-hidden="true">?</div><div style="min-width:0"><h3>${esc(L.rev.exNome)}</h3><time>${esc(L.rev.exTempo)}</time></div><span class="g-badge" aria-hidden="true"><svg><use href="#i-g"/></svg></span></div><div class="stars" aria-hidden="true">${STARS}</div><p class="review-text">${esc(L.rev.exTexto)}</p>${a.foto ? `<div class="review-photos"><div class="ph-slot">${esc(L.rev.exFoto)}</div></div>` : ""}</article>`;
+    /* "Ler mais" decidido pelo tamanho do texto (sem medir o layout) */
     const tam = a.texto.length + (a.texto.split("\n").length - 1) * 35;
     const longo = tam > ((a.fotos || []).length ? 150 : 480);
     const ini = a.nome.replace(/[^\p{L} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
     const fotos = (a.fotos || []).length ? `<div class="review-photos">${a.fotos.map((src) => `<button type="button" class="review-photo" data-src="${src}" aria-label="${esc(L.rev.foto)}"><img src="${src}" alt="${esc(L.rev.foto)}" loading="lazy" decoding="async" draggable="false"></button>`).join("")}</div>` : "";
     return `<article class="review${(a.fotos || []).length ? " has-photos" : ""}"><div class="review-head"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div style="min-width:0"><h3>${esc(a.nome)}</h3><time>${esc(L.rev.tempo(a.meses))}</time></div><span class="g-badge" role="img" aria-label="${esc(L.rev.googleAria)}"><svg><use href="#i-g"/></svg></span></div><div class="stars" role="img" aria-label="${esc(L.rev.starsAria)}">${STARS}</div><p class="review-text clamp" lang="pt-BR">${esc(a.texto).replace(/\n/g, "<br>")}</p><button type="button" class="more"${longo ? "" : " hidden"}>${esc(L.rev.mais)}</button>${fotos}</article>`;
   }).join("");
+  /* "Ler mais" só aparece quando o texto foi cortado */
 }
 $("badge-stars").innerHTML = STARS;
-$("avaliacoes").hidden = !site.avaliacoes.length;
 $("reviews").addEventListener("click", (e) => {
   const b = e.target.closest(".more"); if (!b) return;
   const p = b.previousElementSibling, open = p.classList.toggle("clamp");
@@ -717,7 +795,7 @@ $("reviews").addEventListener("click", (e) => {
   const box = $("reviews"), wrap = $("reviews-box");
   let paused = false;
   function scroll(dir) {
-    const c = box.querySelector(".review"), w = (c ? c.offsetWidth : box.clientWidth) + 14;
+    const c = box.querySelector(".review"), w = (c ? c.offsetWidth : box.clientWidth) + 16;
     const behavior = reduced ? "auto" : "smooth";
     if (dir === 1 && box.scrollLeft + box.clientWidth >= box.scrollWidth - 8) return box.scrollTo({ left: 0, behavior });
     if (dir === -1 && box.scrollLeft <= 8) return box.scrollTo({ left: box.scrollWidth, behavior });
@@ -727,7 +805,7 @@ $("reviews").addEventListener("click", (e) => {
   $("rev-next").onclick = () => scroll(1);
   ["mouseenter", "focusin", "pointerdown"].forEach((ev) => wrap.addEventListener(ev, () => paused = true));
   ["mouseleave", "focusout", "pointerup"].forEach((ev) => wrap.addEventListener(ev, () => paused = false));
-  if (!reduced && site.avaliacoes.length) setInterval(() => { if (!paused && !document.hidden && $("lb").hidden) scroll(1); }, 8000);
+  if (!reduced) setInterval(() => { if (!paused && !document.hidden && $("lb").hidden) scroll(1); }, 8000);
 })();
 
 /* --- formulário: nome + telefone (máscara BR) e envio pelo WhatsApp --- */
@@ -769,15 +847,15 @@ $("reviews").addEventListener("click", (e) => {
   });
 })();
 
-/* --- foto ampliada: portfólio (com setas) e fotos avulsas --- */
+/* --- lightbox: portfólio (com setas) e fotos das avaliações (avulsas) --- */
 (function () {
   const lb = $("lb"), n = site.portfolio.length;
   let cur = null, opener = null, single = false;
-  const show = (src, alt) => { $("lb-media").innerHTML = `<img src="${src}" alt="${esc(alt)}"${VERDE.has(src) ? ' class="verde"' : ""}>`; $("lb-caption").textContent = alt; };
+  const show = (src, alt) => { $("lb-media").innerHTML = `<img src="${src}" alt="${esc(alt)}">`; $("lb-caption").textContent = alt; };
   const go = (i) => { cur = (i + n) % n; show(site.portfolio[cur], L.portfolio[cur]); };
   function open(btn) { opener = btn; lb.classList.toggle("single", single); lb.hidden = false; document.body.style.overflow = "hidden"; $("lb-close").focus(); }
   function close() { lb.hidden = true; cur = null; single = false; document.body.style.overflow = ""; opener?.focus(); }
-  $("grid").addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) { single = false; go(+b.dataset.i); open(b); } });
+  $("grid").addEventListener("click", (e) => { const b = e.target.closest(".pf"); if (b) { single = false; go(+b.dataset.i); open(b); } });
   window.abrirFoto = (src, alt, from) => { single = true; cur = 0; show(src, alt); open(from); };
   $("reviews").addEventListener("click", (e) => { const b = e.target.closest(".review-photo"); if (b) window.abrirFoto(b.dataset.src, L.rev.foto, b); });
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.id === "lb-caption") close(); });
@@ -792,21 +870,21 @@ $("reviews").addEventListener("click", (e) => {
   });
 })();
 
-/* --- CTA fixo no celular: aparece depois do topo, some quando o formulário está na tela --- */
-(function () {
-  const st = $("sticky"); let passou = false, noForm = false;
-  const upd = () => { const on = passou && !noForm; st.classList.toggle("on", on); st.setAttribute("aria-hidden", String(!on)); st.querySelector("a").tabIndex = on ? 0 : -1; };
-  new IntersectionObserver((es) => { passou = !es[0].isIntersecting; upd(); }).observe(document.querySelector(".hero-acts"));
-  new IntersectionObserver((es) => { noForm = es[0].isIntersecting; upd(); }, { rootMargin: "0px 0px -10% 0px" }).observe($("orcamento"));
-})();
-
-/* --- aparições ao rolar --- */
+/* --- aparições ao rolar: títulos, cartões, fotos e blocos sobem suavemente, em sequência --- */
 (function () {
   const alvos = [];
-  const marca = (sel, passo = 0) => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add("rv"); if (passo) el.style.setProperty("--d", `${(i % 4) * passo}s`); alvos.push(el); });
-  marca(".head"); marca("#car"); marca("#grid > *", .07); marca(".about-card"); marca(".about > div > *", .06); marca(".quote-card"); marca(".foot");
+  const marca = (sel, cls = "rv", passo = 0) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add(cls); if (passo) el.style.setProperty("--d", `${(i % 6) * passo}s`); alvos.push(el);
+  });
+  marca(".h2"); marca(".projects .ctrls"); marca(".about h2", "rv");
+  marca("#car", "rv");
+  marca("#grid .pf", "rv-zoom", .08);
+  marca(".about-img", "rv-zoom"); marca(".about > div > *", "rv", .1);
+  marca(".reviews-band .lead"); marca("#reviews-box", "rv");
+  marca(".quote .lead"); marca(".lead-form .field, .lead-form .btn-wa", "rv", .1);
+  marca(".foot", "rv");
   if (!("IntersectionObserver" in window) || reduced) { alvos.forEach((el) => el.classList.add("in")); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .08 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .12 });
   alvos.forEach((el) => io.observe(el));
 })();
 </script>
