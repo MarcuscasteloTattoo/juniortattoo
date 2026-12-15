@@ -35,7 +35,7 @@
   --line: #D6E4F5;
   --hero-fg: #F5F8FF;
   --hero-muted: #A9B8CC;
-  --wa: #1F6FDB; /* azul com contraste 4,8:1 para o texto branco */
+  --wa: #15803d; /* verde do WhatsApp com contraste 5:1 para o texto branco */
   --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r: .375rem;
@@ -334,9 +334,10 @@ footer { border-top: 0; background: linear-gradient(90deg, transparent, var(--go
 .lang button[aria-pressed="true"] { box-shadow: 0 0 0 0 rgb(59 155 255 / .55); animation: pulsoAnel 2.8s ease-out infinite; }
 
 /* botão de orçamento: anel azul pulsando */
-.btn-wa { position: relative; animation: pulsoAnel 2.4s ease-out infinite; }
+.btn-wa { position: relative; animation: pulsoVerde 2.4s ease-out infinite; }
+@keyframes pulsoVerde { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / .6); } 70% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); } }
 @keyframes pulsoAnel { 0% { box-shadow: 0 0 0 0 rgb(59 155 255 / .55); } 70% { box-shadow: 0 0 0 14px rgb(59 155 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(59 155 255 / 0); } }
-.btn-wa:hover { animation-play-state: paused; box-shadow: 0 10px 34px -8px rgb(59 155 255 / .7); }
+.btn-wa:hover { animation-play-state: paused; box-shadow: 0 10px 34px -8px rgb(37 211 102 / .6); }
 
 /* fotos: brilho azul e leve elevação no hover */
 .pf { transition: box-shadow .35s ease, transform .35s ease; }
