@@ -12,6 +12,17 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="assets/banner-junior.webp">
 <meta name="theme-color" content="#050B16">
+<!-- Meta Pixel (Castelo Ads) — PageView em todas as páginas; Contact e Lead ficam no script do formulário -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1171804685435555');
+fbq('track', 'PageView');
+</script>
+<!-- fim Meta Pixel -->
 <link rel="icon" type="image/png" href="favicon.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="preload" as="image" href="assets/banner-junior.webp" imagesrcset="assets/banner-junior-800.webp 800w, assets/banner-junior.webp 1080w" imagesizes="(min-width: 768px) 56vw, 100vw" fetchpriority="high">
@@ -372,6 +383,7 @@ footer { border-top: 0; background: linear-gradient(90deg, transparent, var(--go
 </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1171804685435555&ev=PageView&noscript=1"></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
@@ -539,7 +551,7 @@ const TXT = {
     desc: "Realismo preto e cinza: tatuagens realistas com riqueza de detalhes e projetos personalizados. Conheça o trabalho do tatuador Junior Tattoo e solicite seu orçamento pelo WhatsApp.",
     msg: "Olá, Júnior, vim pelo site e quero fazer meu orçamento.",
     rev: { tempo: (n) => `há ${n} ${n === 1 ? "mês" : "meses"}`, mais: "Ler mais", menos: "Ler menos", googleAria: "Avaliação do Google", starsAria: "5 de 5 estrelas", foto: "Foto enviada pelo cliente na avaliação", exNome: "Nome do cliente", exTempo: "Espaço reservado", exTexto: "Aqui vai aparecer uma avaliação real de cliente, copiada do Google. Este cartão é apenas um espaço reservado para mostrar onde as avaliações ficarão.", exFoto: "Foto do cliente" },
-    form: { nome: "Nome", tel: "Telefone", errNome: "Digite seu nome.", errTel: "Digite um telefone válido com DDD.", ok: "Recebemos seu contato! Continue a conversa no WhatsApp.", abrir: "Abrir WhatsApp →" },
+    form: { nome: "Nome", tel: "Telefone", errNome: "Digite seu nome.", errTel: "Digite um telefone válido com DDD.", enviando: "Enviando…", errEnvio: "Não conseguimos enviar agora. Verifique sua internet e tente de novo.", ok: "Recebemos seu contato! Continue a conversa no WhatsApp.", abrir: "Abrir WhatsApp →" },
     ampliar: "Ampliar: ",
     marquee: ["REALISMO", "PRETO & CINZA", "DETALHISMO", "PROFUNDIDADE", "CONTRASTE", "PROJETOS PERSONALIZADOS", "EXCLUSIVIDADE"],
     estilos: [
@@ -567,7 +579,7 @@ const TXT = {
     desc: "Black & grey realism: realistic tattoos rich in detail, with custom projects. Discover the work of tattoo artist Junior Tattoo and request your quote on WhatsApp.",
     msg: "Hi Júnior, I came from your website and I'd like to get a quote.",
     rev: { tempo: (n) => `${n} month${n === 1 ? "" : "s"} ago`, mais: "Read more", menos: "Read less", googleAria: "Google review", starsAria: "5 out of 5 stars", foto: "Photo posted by the client with the review", exNome: "Client name", exTempo: "Placeholder", exTexto: "A real client review, copied from Google, will appear here. This card is only a placeholder showing where reviews will go.", exFoto: "Client photo" },
-    form: { nome: "Name", tel: "Phone", errNome: "Please enter your name.", errTel: "Please enter a valid phone number with area code.", ok: "We got your details! Continue the conversation on WhatsApp.", abrir: "Open WhatsApp →" },
+    form: { nome: "Name", tel: "Phone", errNome: "Please enter your name.", errTel: "Please enter a valid phone number with area code.", enviando: "Sending…", errEnvio: "We couldn't send it right now. Check your connection and try again.", ok: "We got your details! Continue the conversation on WhatsApp.", abrir: "Open WhatsApp →" },
     ampliar: "Enlarge: ",
     marquee: ["REALISM", "BLACK & GREY", "ATTENTION TO DETAIL", "DEPTH", "CONTRAST", "CUSTOM PROJECTS", "EXCLUSIVITY"],
     estilos: [
@@ -613,7 +625,7 @@ const TXT = {
     desc: "Realismo en negro y gris: tatuajes realistas con gran riqueza de detalles y proyectos personalizados. Conoce el trabajo del tatuador Junior Tattoo y solicita tu presupuesto por WhatsApp.",
     msg: "Hola, Júnior, vengo del sitio web y quiero pedir mi presupuesto.",
     rev: { tempo: (n) => `hace ${n} ${n === 1 ? "mes" : "meses"}`, mais: "Leer más", menos: "Leer menos", googleAria: "Reseña de Google", starsAria: "5 de 5 estrellas", foto: "Foto enviada por el cliente en la reseña", exNome: "Nombre del cliente", exTempo: "Espacio reservado", exTexto: "Aquí aparecerá una reseña real de un cliente, copiada de Google. Esta tarjeta es solo un espacio reservado para mostrar dónde irán las reseñas.", exFoto: "Foto del cliente" },
-    form: { nome: "Nombre", tel: "Teléfono", errNome: "Escribe tu nombre.", errTel: "Escribe un teléfono válido con código de área.", ok: "¡Recibimos tus datos! Continúa la conversación por WhatsApp.", abrir: "Abrir WhatsApp →" },
+    form: { nome: "Nombre", tel: "Teléfono", errNome: "Escribe tu nombre.", errTel: "Escribe un teléfono válido con código de área.", enviando: "Enviando…", errEnvio: "No pudimos enviarlo ahora. Revisa tu conexión e inténtalo de nuevo.", ok: "¡Recibimos tus datos! Continúa la conversación por WhatsApp.", abrir: "Abrir WhatsApp →" },
     ampliar: "Ampliar: ",
     marquee: ["REALISMO", "NEGRO & GRIS", "DETALLISMO", "PROFUNDIDAD", "CONTRASTE", "PROYECTOS PERSONALIZADOS", "EXCLUSIVIDAD"],
     estilos: [
@@ -807,6 +819,57 @@ $("reviews").addEventListener("click", (e) => {
   if (!reduced) setInterval(() => { if (!paused && !document.hidden && $("lb").hidden) scroll(1); }, 8000);
 })();
 
+/* --- RASTREAMENTO (padrão Castelo Ads) ---
+   PageView: no <head>. Contact: clique no WhatsApp/botão. Lead: só depois do formulário completo e do envio confirmado, 1 vez.
+   Guarda UTMs e IDs de clique da visita para mandar junto com o lead. */
+const track = (function () {
+  const fb = (...a) => { try { window.fbq && window.fbq(...a); } catch (_) {} };
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+  const cookie = (n) => (document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")) || [])[1] || "";
+  /* UTMs e IDs de clique desde a PRIMEIRA entrada, guardados neste navegador até o envio do lead (90 dias).
+     Chave só deste site/cliente ("jt_" = Junior Tattoo): não mistura com dados de outro cliente.
+     - primeiro toque: UTMs, página de entrada e origem da primeira visita (não são sobrescritos)
+     - último clique de anúncio: fbclid/gclid mais recentes (o fbc precisa do clique mais recente) */
+  const CHAVE = "jt_attr_v1", PRAZO = 90 * 864e5, agora = Date.now();
+  const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"], CLIQUE = ["fbclid", "gclid"];
+  let A = null; try { A = JSON.parse(ls.get(CHAVE) || "null"); } catch (_) {}
+  if (!A || !A.first || agora - A.first.ts > PRAZO) A = { first: null, click: {} };
+  const q = new URLSearchParams(location.search);
+  if (!A.first) {
+    A.first = { ts: agora, landing: location.href, referrer: document.referrer || "" };
+    UTM.forEach((k) => { A.first[k] = q.get(k) || ""; });
+  } else if (!UTM.some((k) => A.first[k]) && UTM.some((k) => q.get(k))) {
+    UTM.forEach((k) => { A.first[k] = q.get(k) || ""; });     // 1ª visita veio sem UTM: guarda a 1ª que tiver
+  }
+  CLIQUE.forEach((k) => { if (q.get(k)) A.click[k] = { v: q.get(k), ts: agora }; });
+  ls.set(CHAVE, JSON.stringify(A));
+  /* clique em qualquer link do WhatsApp = Contact */
+  const feitos = new Set();
+  function contact(origem) { if (feitos.has(origem)) return; feitos.add(origem); fb("track", "Contact", { content_name: origem }); }
+  document.addEventListener("click", (e) => { const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]'); if (a) contact("link_whatsapp"); });
+  return {
+    contact,
+    novoEventId: () => "lead_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10),
+    atribuicao() {
+      const f = A.first || {}, c = A.click || {}, out = {};
+      UTM.forEach((k) => { out[k] = f[k] || ""; });
+      out.fbclid = (c.fbclid && c.fbclid.v) || ""; out.gclid = (c.gclid && c.gclid.v) || "";
+      /* fbc: cookie do pixel ou montado com o fbclid e a hora do clique; fbp: cookie do pixel */
+      out.fbc = cookie("_fbc") || (c.fbclid ? `fb.1.${c.fbclid.ts}.${c.fbclid.v}` : "");
+      out.fbp = cookie("_fbp");
+      out.primeira_pagina = f.landing || ""; out.primeira_origem = f.referrer || "";
+      out.primeira_visita = f.ts ? new Date(f.ts).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", hour12: false }).replace(",", "") : "";
+      return out;
+    },
+    jaEnviado: (digits) => !!ls.get("jt_lead_" + digits),
+    lead(eventId, digits) {
+      if (ls.get("jt_lead_" + digits)) return;              // nunca 2 Leads para o mesmo telefone
+      ls.set("jt_lead_" + digits, eventId);
+      fb("track", "Lead", { content_name: "Orçamento tatuagem", content_category: "Formulário" }, { eventID: eventId });
+    },
+  };
+})();
+
 /* --- formulário: nome + telefone (máscara BR) e envio pelo WhatsApp --- */
 (function () {
   const form = $("lead-form"), nome = $("f-nome"), tel = $("f-tel");
@@ -822,28 +885,56 @@ $("reviews").addEventListener("click", (e) => {
   const setErr = (input, msg) => { input.setAttribute("aria-invalid", msg ? "true" : "false"); $(input.getAttribute("aria-describedby")).textContent = msg; };
   tel.addEventListener("input", () => { tel.value = mask(tel.value); if (tel.getAttribute("aria-invalid") === "true" && telOk(tel.value)) setErr(tel, ""); });
   nome.addEventListener("input", () => { if (nome.value.trim().length >= 2) setErr(nome, ""); });
-  form.addEventListener("submit", (e) => {
+  const btn = form.querySelector('button[type="submit"]'), btnTxt = btn.querySelector("span");
+  let enviando = false;
+  /* clique no botão do WhatsApp = Contact (nunca Lead) */
+  btn.addEventListener("click", () => track.contact("botao_formulario"));
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (enviando) return;                                   // evita duplo clique
     const okN = nome.value.trim().length >= 2, okT = telOk(tel.value);
     setErr(nome, okN ? "" : L.form.errNome); setErr(tel, okT ? "" : L.form.errTel);
-    if (!okN) return nome.focus();
+    if (!okN) return nome.focus();                          // incompleto: sem Lead
     if (!okT) return tel.focus();
     const digits = tel.value.replace(/\D/g, "");
+    const wa = `${site.whatsapp}?text=${encodeURIComponent(L.msg)}`;
+    const sucesso = () => { $("form-ok").innerHTML = `${esc(L.form.ok)} <a href="${wa}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">${esc(L.form.abrir)}</a>`; $("form-ok").hidden = false; };
+    /* o mesmo telefone já virou Lead neste navegador: não envia nem conta de novo, só libera o WhatsApp */
+    if (track.jaEnviado(digits)) { sucesso(); return abrirWhatsApp(wa); }
+    const eventId = track.novoEventId();
+    const attr = track.atribuicao();
     /* envia o cadastro para o Make (formato de formulário, não precisa de CORS) */
     const dados = new URLSearchParams({
       nome: nome.value.trim(), telefone: tel.value, telefone_whatsapp: "55" + digits,
       idioma: document.documentElement.lang, pagina: location.href,
       /* data e hora de Brasília: 23/10/2026 16:29:05 */
       data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).replace(",", ""),
+      /* rastreamento: mesmo event_id do pixel (para deduplicar com CAPI no futuro), UTMs e IDs de clique */
+      event_id: eventId, ...attr,
     });
-    if (site.webhook) try { fetch(site.webhook, { method: "POST", body: dados, mode: "no-cors", keepalive: true }).catch(() => {}); } catch (_) {}
-    const wa = `${site.whatsapp}?text=${encodeURIComponent(L.msg)}`;
-    $("form-ok").innerHTML = `${esc(L.form.ok)} <a href="${wa}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">${esc(L.form.abrir)}</a>`; $("form-ok").hidden = false;
+    enviando = true; btn.disabled = true; const txt0 = btnTxt.innerHTML; btnTxt.textContent = L.form.enviando; $("form-ok").hidden = true;
+    let confirmado = false;
+    try {
+      /* envio confirmado = o servidor do Make respondeu (a resposta é opaca, sem CORS); falha de rede ou 12 s sem resposta = não confirmado */
+      const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 12000);
+      await fetch(site.webhook, { method: "POST", body: dados, mode: "no-cors", keepalive: true, signal: ctrl.signal });
+      clearTimeout(t); confirmado = true;
+    } catch (_) { confirmado = false; }
+    btnTxt.innerHTML = txt0;
+    if (!confirmado) { enviando = false; btn.disabled = false; $("form-ok").textContent = L.form.errEnvio; $("form-ok").hidden = false; return; }  // sem Lead, sem WhatsApp
+    track.lead(eventId, digits);                            // exatamente 1 Lead, com event_id
+    sucesso();
+    /* só depois do Lead confirmado o WhatsApp abre (pequena pausa para o pixel sair antes de trocar de página) */
+    setTimeout(() => abrirWhatsApp(wa), 700);
+    /* botão travado por 4 s depois do sucesso: um segundo clique não reabre o WhatsApp */
+    setTimeout(() => { enviando = false; btn.disabled = false; }, 4000);
+  });
+  function abrirWhatsApp(wa) {
     /* nome e telefone vão só para o webhook; o WhatsApp abre apenas com a mensagem padrão */
     let w = null;
     try { w = window.open(wa, "_blank"); } catch (_) {}
     if (!w) { try { location.href = wa; } catch (_) {} }
-  });
+  }
 })();
 
 /* --- lightbox: portfólio (com setas) e fotos das avaliações (avulsas) --- */
